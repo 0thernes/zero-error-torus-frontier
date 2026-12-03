@@ -35,9 +35,7 @@ theorem conflict_refl {V : Type} (G : FinGraph V) (u : V) : conflict G u u :=
 
 theorem conflict_symm {V : Type} (G : FinGraph V) {u v : V}
     (h : conflict G u v) : conflict G v u :=
-  match h with
-  | Or.inl heq => Or.inl heq.symm
-  | Or.inr hadj => Or.inr (G.symm hadj)
+  Or.elim h (fun heq => Or.inl heq.symm) (fun hadj => Or.inr (G.symm hadj))
 
 /-- Strong graph product `G ⊠ H`. -/
 def strongProd {V W : Type} (G : FinGraph V) (H : FinGraph W) : FinGraph (V × W) where

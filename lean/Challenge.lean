@@ -78,13 +78,13 @@ abbrev T1eStmt : Prop :=
     HasIndepSetOfSize (qGraphHStar n) M ∧
     HasIndepSetOfSize (strongPow (cycleGraph n) 4) (M * (n * n)) ∧
     (k % 2 = 1 →
-      let p0 : Fin n × Fin n := (⟨0, by omega⟩, ⟨0, by omega⟩)
-      let p1 : Fin n × Fin n := (⟨n - 1, by omega⟩, ⟨0, by omega⟩)
+      let p0 : Fin n × Fin n := (⟨0, Nat.zero_lt_succ (8 * k)⟩, ⟨0, Nat.zero_lt_succ (8 * k)⟩)
+      let p1 : Fin n × Fin n := (⟨n - 1, Nat.sub_lt (Nat.zero_lt_succ (8 * k)) (Nat.zero_lt_succ 0)⟩, ⟨0, Nat.zero_lt_succ (8 * k)⟩)
       let Xq : Fin M → Fin n × Fin n := fun t =>
         let pt := hstarPt k hk t
-        (⟨(pt.1.val + 1) % n, Nat.mod_lt _ (by omega)⟩,
-         ⟨(pt.2.val + n - 1) % n, Nat.mod_lt _ (by omega)⟩)
-      hstarPt k hk ⟨0, by dsimp [M, hstarM]; omega⟩ = p0 ∧
+        (⟨(pt.1.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))⟩,
+         ⟨(pt.2.val + n - 1) % n, Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))⟩)
+      hstarPt k hk ⟨0, hstarM_pos k hk⟩ = p0 ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p1 (hstarPt k hk t) ↔ t.val = 0) ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p0 (Xq t) ↔ t.val = 0) ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p1 (Xq t) ↔ t.val = 4 * k * k - (k / 2 + 1)) ∧
@@ -94,11 +94,11 @@ abbrev T1fStmt : Prop :=
   ∀ (p d : Nat) (hp : 5 ≤ p),
     (∀ u v : Fin d → Fin (p + 2),
       conflict (strongPow (cycleGraph (p + 2)) d) u v →
-      conflict (strongPow (cycleGraph p) d) (pullVec p d (by omega) u) (pullVec p d (by omega) v) ∧
-      (pullVec p d (by omega) u = pullVec p d (by omega) v → u = v)) ∧
+      conflict (strongPow (cycleGraph p) d) (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u) (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v) ∧
+      (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u = pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v → u = v)) ∧
     (∀ (P : (Fin d → Fin p) → Prop),
       (∀ a b, P a → P b → conflict (strongPow (cycleGraph p) d) a b → a = b) →
-      (∀ u v, P (pullVec p d (by omega) u) → P (pullVec p d (by omega) v) →
+      (∀ u v, P (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u) → P (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v) →
         conflict (strongPow (cycleGraph (p + 2)) d) u v → u = v))
 
 abbrev T2aStmt : Prop :=

@@ -41,8 +41,13 @@ inductive Letter : Type
 def allLetters : List Letter := [.B, .N, .A, .D, .O, .H, .V]
 
 def letterIdx : Letter → Fin 7
-  | .B => ⟨0, by omega⟩ | .N => ⟨1, by omega⟩ | .A => ⟨2, by omega⟩
-  | .D => ⟨3, by omega⟩ | .O => ⟨4, by omega⟩ | .H => ⟨5, by omega⟩ | .V => ⟨6, by omega⟩
+  | .B => ⟨0, Nat.zero_lt_succ 6⟩
+  | .N => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 5)⟩
+  | .A => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 4))⟩
+  | .D => ⟨3, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3)))⟩
+  | .O => ⟨4, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 2))))⟩
+  | .H => ⟨5, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1)))))⟩
+  | .V => ⟨6, Nat.lt_succ_self 6⟩
 
 /-- Symmetric irreflexive separation table (`sep a b = true` iff `F_a` and `F_b` have no
 conflicting pair of vertices). -/
@@ -96,9 +101,9 @@ theorem c5EmbedG7_induced (i j : Fin 5) :
 
 /-- 3-clique coloring `G₇ → Fin 3`: `{B, N} ↦ 0`, `{A, V} ↦ 1`, `{D, O, H} ↦ 2`. -/
 def g7CliqueColor : Letter → Fin 3
-  | .B => ⟨0, by omega⟩ | .N => ⟨0, by omega⟩
-  | .A => ⟨1, by omega⟩ | .V => ⟨1, by omega⟩
-  | .D => ⟨2, by omega⟩ | .O => ⟨2, by omega⟩ | .H => ⟨2, by omega⟩
+  | .B => ⟨0, Nat.zero_lt_succ 2⟩ | .N => ⟨0, Nat.zero_lt_succ 2⟩
+  | .A => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ | .V => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+  | .D => ⟨2, Nat.lt_succ_self 2⟩ | .O => ⟨2, Nat.lt_succ_self 2⟩ | .H => ⟨2, Nat.lt_succ_self 2⟩
 
 theorem g7CliqueColor_clique (a b : Letter) :
     g7CliqueColor a = g7CliqueColor b → conflict G7 a b := by
@@ -886,19 +891,19 @@ def mk4 (a b c d : Letter) (i : Fin 4) : Letter :=
       Nat.casesOn m c fun _ => d
 
 def sep2B (u v : Fin 2 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 1⟩) (v ⟨0, Nat.zero_lt_succ 1⟩) ||
+  Letter.sep (u ⟨1, Nat.lt_succ_self 1⟩) (v ⟨1, Nat.lt_succ_self 1⟩)
 
 def sep3B (u v : Fin 3 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩) ||
-  Letter.sep (u ⟨2, by omega⟩) (v ⟨2, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 2⟩) (v ⟨0, Nat.zero_lt_succ 2⟩) ||
+  Letter.sep (u ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) (v ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) ||
+  Letter.sep (u ⟨2, Nat.lt_succ_self 2⟩) (v ⟨2, Nat.lt_succ_self 2⟩)
 
 def sep4B (u v : Fin 4 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩) ||
-  Letter.sep (u ⟨2, by omega⟩) (v ⟨2, by omega⟩) ||
-  Letter.sep (u ⟨3, by omega⟩) (v ⟨3, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 3⟩) (v ⟨0, Nat.zero_lt_succ 3⟩) ||
+  Letter.sep (u ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩) (v ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩) ||
+  Letter.sep (u ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩) (v ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩) ||
+  Letter.sep (u ⟨3, Nat.lt_succ_self 3⟩) (v ⟨3, Nat.lt_succ_self 3⟩)
 
 theorem sep2B_sound (u v : Fin 2 → Letter) (h : sep2B u v = true) :
     ∃ t : Fin 2, Letter.sep (u t) (v t) = true := by

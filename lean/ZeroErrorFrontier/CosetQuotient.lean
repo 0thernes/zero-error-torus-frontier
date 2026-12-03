@@ -924,32 +924,41 @@ def hstarZ (k t : Nat) : Nat :=
       (if 3 * k * k < t then 1 else 0)
     (8 * t + extra) % n
 
-theorem hstarY_lt (k t : Nat) (hk : 3 ≤ k) (ht : t < hstarM k) :
+theorem hstarM_pos (k : Nat) (hk : 3 ≤ k) : 0 < hstarM k :=
+  let hkpos : 0 < k := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hk
+  Nat.lt_of_lt_of_le (Nat.mul_pos (Nat.mul_pos (Nat.zero_lt_succ 3) hkpos) hkpos) (Nat.le_add_right _ _)
+
+theorem hstarY_lt (k t : Nat) (_hk : 3 ≤ k) (ht : t < hstarM k) :
     hstarY k t < 8 * k + 1 := by
   unfold hstarY hstarM at *
   split
   · rename_i hev
-    have hj : 0 < k / 2 := by omega
+    have hk2 : 2 * (k / 2) = k := by
+      have hdm := Nat.div_add_mod k 2
+      rw [hev, Nat.add_zero] at hdm
+      exact hdm
+    have h8 : 8 * k * (k / 2) = 4 * k * (2 * (k / 2)) := by
+      rw [show (8 : Nat) = 4 * 2 from rfl, Nat.mul_assoc 4 2 k, Nat.mul_comm 2 k,
+          ← Nat.mul_assoc 4 k 2, Nat.mul_assoc (4 * k) 2 (k / 2)]
     have hmul : (8 * k + 1) * (k / 2) = 4 * k * k + k / 2 := by
-      have hk2 : 2 * (k / 2) = k := by omega
-      calc (8 * k + 1) * (k / 2)
-          = 8 * k * (k / 2) + k / 2 := by rw [Nat.add_mul, Nat.one_mul]
-        _ = 4 * k * (2 * (k / 2)) + k / 2 := by
-            have : 8 * k * (k / 2) = 4 * k * (2 * (k / 2)) := by
-              rw [show 8 = 4 * 2 by rfl]; ac_rfl
-            rw [this]
-        _ = 4 * k * k + k / 2 := by rw [hk2]
+      rw [Nat.add_mul, Nat.one_mul, h8, hk2]
     exact Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm (k / 2) (8 * k + 1), hmul]; exact ht)
   · split
-    · dsimp only; omega
+    · exact Nat.lt_succ_self (8 * k)
     · rename_i hlt
-      have hpair : t / k < 4 * k := Nat.div_lt_of_lt_mul (by
-        have h1 : k * (4 * k) = 4 * k * k := by ac_rfl
-        rw [h1]; omega)
-      dsimp only; split <;> omega
+      have htlt : t < 4 * k * k := Nat.lt_of_not_ge hlt
+      have hpair : t / k < 4 * k := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm k (4 * k)]; exact htlt)
+      have hle : 2 * (t / k) + 2 ≤ 8 * k := by
+        have h1 : 2 * (t / k + 1) ≤ 2 * (4 * k) := Nat.mul_le_mul_left 2 hpair
+        rw [Nat.mul_add, Nat.mul_one, ← Nat.mul_assoc] at h1
+        exact h1
+      dsimp only
+      split
+      · exact Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_succ _)) (Nat.le_trans hle (Nat.le_succ _))
+      · exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_trans hle (Nat.le_succ _))
 
-theorem hstarZ_lt (k t : Nat) (hk : 3 ≤ k) : hstarZ k t < 8 * k + 1 := by
-  unfold hstarZ; split <;> exact Nat.mod_lt _ (by omega)
+theorem hstarZ_lt (k t : Nat) (_hk : 3 ≤ k) : hstarZ k t < 8 * k + 1 := by
+  unfold hstarZ; split <;> exact Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))
 
 def hstarPt (k : Nat) (hk : 3 ≤ k) (t : Fin (hstarM k)) : Fin (8 * k + 1) × Fin (8 * k + 1) :=
   (⟨hstarY k t.val, hstarY_lt k t.val hk t.isLt⟩, ⟨hstarZ k t.val, hstarZ_lt k t.val hk⟩)
@@ -1668,7 +1677,8 @@ theorem t1e_infinite_hstar_family_and_ports (k : Nat) (hk : 3 ≤ k) :
 /-- Exact 1-coordinate Baumert pullback `Fin (p + 2) → Fin p`:
 `0 ↦ 0`, `1 ↦ 1`, `2 ↦ 0`, `3 ↦ 1`, `x ≥ 4 ↦ x - 2`. -/
 def pull1 (p : Nat) (hp : 2 ≤ p) (x : Fin (p + 2)) : Fin p :=
-  if h : x.val < 2 then ⟨x.val, by omega⟩ else ⟨x.val - 2, by omega⟩
+  if h : x.val < 2 then ⟨x.val, Nat.lt_of_lt_of_le h hp⟩
+  else ⟨x.val - 2, Nat.sub_lt_right_of_lt_add (Nat.le_of_not_lt h) x.isLt⟩
 
 /-- Key 5-line locally-injective homomorphism lemma on `C_{p+2} → C_p` (`p ≥ 5`). -/
 theorem pull1_edge_and_local_inj (p : Nat) (hp : 5 ≤ p) (u v : Fin (p + 2))

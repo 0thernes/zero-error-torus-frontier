@@ -36,9 +36,7 @@ def conflict {V : Type} (G : FinGraph V) (u v : V) : Prop :=
 
 theorem conflict_symm {V : Type} (G : FinGraph V) {u v : V}
     (h : conflict G u v) : conflict G v u :=
-  match h with
-  | Or.inl heq => Or.inl heq.symm
-  | Or.inr hadj => Or.inr (G.symm hadj)
+  Or.elim h (fun heq => Or.inl heq.symm) (fun hadj => Or.inr (G.symm hadj))
 
 /-- Strong graph product `G ⊠ H`. -/
 def strongProd {V W : Type} (G : FinGraph V) (H : FinGraph W) : FinGraph (V × W) where
@@ -187,32 +185,41 @@ def hstarZ (k t : Nat) : Nat :=
       (if 3 * k * k < t then 1 else 0)
     (8 * t + extra) % n
 
-theorem hstarY_lt (k t : Nat) (hk : 3 ≤ k) (ht : t < hstarM k) :
+theorem hstarM_pos (k : Nat) (hk : 3 ≤ k) : 0 < hstarM k :=
+  let hkpos : 0 < k := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hk
+  Nat.lt_of_lt_of_le (Nat.mul_pos (Nat.mul_pos (Nat.zero_lt_succ 3) hkpos) hkpos) (Nat.le_add_right _ _)
+
+theorem hstarY_lt (k t : Nat) (_hk : 3 ≤ k) (ht : t < hstarM k) :
     hstarY k t < 8 * k + 1 := by
   unfold hstarY hstarM at *
   split
   · rename_i hev
-    have hj : 0 < k / 2 := by omega
+    have hk2 : 2 * (k / 2) = k := by
+      have hdm := Nat.div_add_mod k 2
+      rw [hev, Nat.add_zero] at hdm
+      exact hdm
+    have h8 : 8 * k * (k / 2) = 4 * k * (2 * (k / 2)) := by
+      rw [show (8 : Nat) = 4 * 2 from rfl, Nat.mul_assoc 4 2 k, Nat.mul_comm 2 k,
+          ← Nat.mul_assoc 4 k 2, Nat.mul_assoc (4 * k) 2 (k / 2)]
     have hmul : (8 * k + 1) * (k / 2) = 4 * k * k + k / 2 := by
-      have hk2 : 2 * (k / 2) = k := by omega
-      calc (8 * k + 1) * (k / 2)
-          = 8 * k * (k / 2) + k / 2 := by rw [Nat.add_mul, Nat.one_mul]
-        _ = 4 * k * (2 * (k / 2)) + k / 2 := by
-            have : 8 * k * (k / 2) = 4 * k * (2 * (k / 2)) := by
-              rw [show 8 = 4 * 2 by rfl]; ac_rfl
-            rw [this]
-        _ = 4 * k * k + k / 2 := by rw [hk2]
+      rw [Nat.add_mul, Nat.one_mul, h8, hk2]
     exact Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm (k / 2) (8 * k + 1), hmul]; exact ht)
   · split
-    · dsimp only; omega
+    · exact Nat.lt_succ_self (8 * k)
     · rename_i hlt
-      have hpair : t / k < 4 * k := Nat.div_lt_of_lt_mul (by
-        have h1 : k * (4 * k) = 4 * k * k := by ac_rfl
-        rw [h1]; omega)
-      dsimp only; split <;> omega
+      have htlt : t < 4 * k * k := Nat.lt_of_not_ge hlt
+      have hpair : t / k < 4 * k := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm k (4 * k)]; exact htlt)
+      have hle : 2 * (t / k) + 2 ≤ 8 * k := by
+        have h1 : 2 * (t / k + 1) ≤ 2 * (4 * k) := Nat.mul_le_mul_left 2 hpair
+        rw [Nat.mul_add, Nat.mul_one, ← Nat.mul_assoc] at h1
+        exact h1
+      dsimp only
+      split
+      · exact Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_succ _)) (Nat.le_trans hle (Nat.le_succ _))
+      · exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_trans hle (Nat.le_succ _))
 
-theorem hstarZ_lt (k t : Nat) (hk : 3 ≤ k) : hstarZ k t < 8 * k + 1 := by
-  unfold hstarZ; split <;> exact Nat.mod_lt _ (by omega)
+theorem hstarZ_lt (k t : Nat) (_hk : 3 ≤ k) : hstarZ k t < 8 * k + 1 := by
+  unfold hstarZ; split <;> exact Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))
 
 def hstarPt (k : Nat) (hk : 3 ≤ k) (t : Fin (hstarM k)) : Fin (8 * k + 1) × Fin (8 * k + 1) :=
   (⟨hstarY k t.val, hstarY_lt k t.val hk t.isLt⟩, ⟨hstarZ k t.val, hstarZ_lt k t.val hk⟩)
@@ -220,7 +227,8 @@ def hstarPt (k : Nat) (hk : 3 ≤ k) (t : Fin (hstarM k)) : Fin (8 * k + 1) × F
 /-- Exact 1-coordinate Baumert pullback `Fin (p + 2) → Fin p`:
 `0 ↦ 0`, `1 ↦ 1`, `2 ↦ 0`, `3 ↦ 1`, `x ≥ 4 ↦ x - 2`. -/
 def pull1 (p : Nat) (hp : 2 ≤ p) (x : Fin (p + 2)) : Fin p :=
-  if h : x.val < 2 then ⟨x.val, by omega⟩ else ⟨x.val - 2, by omega⟩
+  if h : x.val < 2 then ⟨x.val, Nat.lt_of_lt_of_le h hp⟩
+  else ⟨x.val - 2, Nat.sub_lt_right_of_lt_add (Nat.le_of_not_lt h) x.isLt⟩
 
 /-- Coordinatewise Baumert pullback `C_{p+2}^{⊠ d} → C_p^{⊠ d}`. -/
 def pullVec (p d : Nat) (hp : 2 ≤ p) (x : Fin d → Fin (p + 2)) : Fin d → Fin p :=
@@ -241,8 +249,13 @@ inductive Letter : Type
   deriving DecidableEq, Repr
 
 def letterIdx : Letter → Fin 7
-  | .B => ⟨0, by omega⟩ | .N => ⟨1, by omega⟩ | .A => ⟨2, by omega⟩
-  | .D => ⟨3, by omega⟩ | .O => ⟨4, by omega⟩ | .H => ⟨5, by omega⟩ | .V => ⟨6, by omega⟩
+  | .B => ⟨0, Nat.zero_lt_succ 6⟩
+  | .N => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 5)⟩
+  | .A => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 4))⟩
+  | .D => ⟨3, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3)))⟩
+  | .O => ⟨4, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 2))))⟩
+  | .H => ⟨5, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1)))))⟩
+  | .V => ⟨6, Nat.lt_succ_self 6⟩
 
 /-- Symmetric irreflexive separation table (`sep a b = true` iff `F_a` and `F_b` have no
 conflicting pair of vertices). -/
@@ -276,9 +289,9 @@ def c5EmbedG7 : Fin 5 → Letter
 
 /-- 3-clique coloring `G₇ → Fin 3`: `{B, N} ↦ 0`, `{A, V} ↦ 1`, `{D, O, H} ↦ 2`. -/
 def g7CliqueColor : Letter → Fin 3
-  | .B => ⟨0, by omega⟩ | .N => ⟨0, by omega⟩
-  | .A => ⟨1, by omega⟩ | .V => ⟨1, by omega⟩
-  | .D => ⟨2, by omega⟩ | .O => ⟨2, by omega⟩ | .H => ⟨2, by omega⟩
+  | .B => ⟨0, Nat.zero_lt_succ 2⟩ | .N => ⟨0, Nat.zero_lt_succ 2⟩
+  | .A => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ | .V => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+  | .D => ⟨2, Nat.lt_succ_self 2⟩ | .O => ⟨2, Nat.lt_succ_self 2⟩ | .H => ⟨2, Nat.lt_succ_self 2⟩
 
 def prodNat : (k : Nat) → (Fin k → Nat) → Nat
   | 0, _ => 1
@@ -312,19 +325,19 @@ def mk4 (a b c d : Letter) (i : Fin 4) : Letter :=
       Nat.casesOn m c fun _ => d
 
 def sep2B (u v : Fin 2 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 1⟩) (v ⟨0, Nat.zero_lt_succ 1⟩) ||
+  Letter.sep (u ⟨1, Nat.lt_succ_self 1⟩) (v ⟨1, Nat.lt_succ_self 1⟩)
 
 def sep3B (u v : Fin 3 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩) ||
-  Letter.sep (u ⟨2, by omega⟩) (v ⟨2, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 2⟩) (v ⟨0, Nat.zero_lt_succ 2⟩) ||
+  Letter.sep (u ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) (v ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) ||
+  Letter.sep (u ⟨2, Nat.lt_succ_self 2⟩) (v ⟨2, Nat.lt_succ_self 2⟩)
 
 def sep4B (u v : Fin 4 → Letter) : Bool :=
-  Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||
-  Letter.sep (u ⟨1, by omega⟩) (v ⟨1, by omega⟩) ||
-  Letter.sep (u ⟨2, by omega⟩) (v ⟨2, by omega⟩) ||
-  Letter.sep (u ⟨3, by omega⟩) (v ⟨3, by omega⟩)
+  Letter.sep (u ⟨0, Nat.zero_lt_succ 3⟩) (v ⟨0, Nat.zero_lt_succ 3⟩) ||
+  Letter.sep (u ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩) (v ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩) ||
+  Letter.sep (u ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩) (v ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩) ||
+  Letter.sep (u ⟨3, Nat.lt_succ_self 3⟩) (v ⟨3, Nat.lt_succ_self 3⟩)
 
 /-- Fast boolean pairwise checker for pure-kernel `decide` verification! -/
 def checkPairwiseB {α : Type} (p : α → α → Bool) : List α → Bool
@@ -518,13 +531,13 @@ abbrev T1eStmt : Prop :=
     HasIndepSetOfSize (qGraphHStar n) M ∧
     HasIndepSetOfSize (strongPow (cycleGraph n) 4) (M * (n * n)) ∧
     (k % 2 = 1 →
-      let p0 : Fin n × Fin n := (⟨0, by omega⟩, ⟨0, by omega⟩)
-      let p1 : Fin n × Fin n := (⟨n - 1, by omega⟩, ⟨0, by omega⟩)
+      let p0 : Fin n × Fin n := (⟨0, Nat.zero_lt_succ (8 * k)⟩, ⟨0, Nat.zero_lt_succ (8 * k)⟩)
+      let p1 : Fin n × Fin n := (⟨n - 1, Nat.sub_lt (Nat.zero_lt_succ (8 * k)) (Nat.zero_lt_succ 0)⟩, ⟨0, Nat.zero_lt_succ (8 * k)⟩)
       let Xq : Fin M → Fin n × Fin n := fun t =>
         let pt := hstarPt k hk t
-        (⟨(pt.1.val + 1) % n, Nat.mod_lt _ (by omega)⟩,
-         ⟨(pt.2.val + n - 1) % n, Nat.mod_lt _ (by omega)⟩)
-      hstarPt k hk ⟨0, by dsimp [M, hstarM]; omega⟩ = p0 ∧
+        (⟨(pt.1.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))⟩,
+         ⟨(pt.2.val + n - 1) % n, Nat.mod_lt _ (Nat.zero_lt_succ (8 * k))⟩)
+      hstarPt k hk ⟨0, hstarM_pos k hk⟩ = p0 ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p1 (hstarPt k hk t) ↔ t.val = 0) ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p0 (Xq t) ↔ t.val = 0) ∧
       (∀ t : Fin M, conflict (qGraphHStar n) p1 (Xq t) ↔ t.val = 4 * k * k - (k / 2 + 1)) ∧
@@ -534,11 +547,11 @@ abbrev T1fStmt : Prop :=
   ∀ (p d : Nat) (hp : 5 ≤ p),
     (∀ u v : Fin d → Fin (p + 2),
       conflict (strongPow (cycleGraph (p + 2)) d) u v →
-      conflict (strongPow (cycleGraph p) d) (pullVec p d (by omega) u) (pullVec p d (by omega) v) ∧
-      (pullVec p d (by omega) u = pullVec p d (by omega) v → u = v)) ∧
+      conflict (strongPow (cycleGraph p) d) (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u) (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v) ∧
+      (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u = pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v → u = v)) ∧
     (∀ (P : (Fin d → Fin p) → Prop),
       (∀ a b, P a → P b → conflict (strongPow (cycleGraph p) d) a b → a = b) →
-      (∀ u v, P (pullVec p d (by omega) u) → P (pullVec p d (by omega) v) →
+      (∀ u v, P (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) u) → P (pullVec p d (Nat.le_trans (Nat.le_add_right 2 3) hp) v) →
         conflict (strongPow (cycleGraph (p + 2)) d) u v → u = v))
 
 abbrev T2aStmt : Prop :=
