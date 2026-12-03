@@ -122,18 +122,24 @@ theorem int_mod_decomp (x n : Nat) (_hn : 0 < n) :
   omega
 
 /-- Lifting a quotient point `(y, z)` and fiber `(u, v)` under `H_BPZ = ⟨(1,0,0,2),(0,1,2,0)⟩`. -/
-def liftHBPZ (n : Nat) (hn : 0 < n) (q : Fin n × Fin n) (u v : Fin n) : Fin 4 → Fin n
-  | ⟨0, _⟩ => u
-  | ⟨1, _⟩ => v
-  | ⟨2, _⟩ => ⟨(2 * v.val + q.1.val) % n, Nat.mod_lt _ hn⟩
-  | ⟨3, _⟩ => ⟨(2 * u.val + q.2.val) % n, Nat.mod_lt _ hn⟩
+def liftHBPZ (n : Nat) (hn : 0 < n) (q : Fin n × Fin n) (u v : Fin n) (i : Fin 4) : Fin n :=
+  if i.val == 0 then u
+  else if i.val == 1 then v
+  else if i.val == 2 then ⟨(2 * v.val + q.1.val) % n, Nat.mod_lt _ hn⟩
+  else ⟨(2 * u.val + q.2.val) % n, Nat.mod_lt _ hn⟩
 
 /-- Lifting a quotient point `(y, z)` and fiber `(u, v)` under `H* = ⟨(1,0,0,2),(0,1,0,4)⟩`. -/
-def liftHStar (n : Nat) (hn : 0 < n) (q : Fin n × Fin n) (u v : Fin n) : Fin 4 → Fin n
-  | ⟨0, _⟩ => u
-  | ⟨1, _⟩ => v
-  | ⟨2, _⟩ => q.1
-  | ⟨3, _⟩ => ⟨(2 * u.val + 4 * v.val + q.2.val) % n, Nat.mod_lt _ hn⟩
+def liftHStar (n : Nat) (hn : 0 < n) (q : Fin n × Fin n) (u v : Fin n) (i : Fin 4) : Fin n :=
+  if i.val == 0 then u
+  else if i.val == 1 then v
+  else if i.val == 2 then q.1
+  else ⟨(2 * u.val + 4 * v.val + q.2.val) % n, Nat.mod_lt _ hn⟩
+
+theorem pos_of_ge_nine {n : Nat} (hn : 9 ≤ n) : 0 < n :=
+  Nat.lt_of_lt_of_le (Nat.zero_lt_succ 8) hn
+
+theorem pos_of_ge_fifteen {n : Nat} (hn : 15 ≤ n) : 0 < n :=
+  Nat.lt_of_lt_of_le (Nat.zero_lt_succ 14) hn
 
 theorem liftHBPZ_conflict_implies_quot {n : Nat} (hn : 9 ≤ n)
     (q1 q2 : Fin n × Fin n) (u1 v1 u2 v2 : Fin n)

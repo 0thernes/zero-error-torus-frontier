@@ -880,8 +880,10 @@ def mk2 (a b : Letter) : Fin 2 → Letter
 def mk3 (a b c : Letter) : Fin 3 → Letter
   | ⟨0, _⟩ => a | ⟨1, _⟩ => b | ⟨2, _⟩ => c
 
-def mk4 (a b c d : Letter) : Fin 4 → Letter
-  | ⟨0, _⟩ => a | ⟨1, _⟩ => b | ⟨2, _⟩ => c | ⟨3, _⟩ => d
+def mk4 (a b c d : Letter) (i : Fin 4) : Letter :=
+  Nat.casesOn i.val a fun m =>
+    Nat.casesOn m b fun m =>
+      Nat.casesOn m c fun _ => d
 
 def sep2B (u v : Fin 2 → Letter) : Bool :=
   Letter.sep (u ⟨0, by omega⟩) (v ⟨0, by omega⟩) ||

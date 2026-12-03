@@ -41,21 +41,21 @@ abbrev T1cStmt : Prop :=
   (∀ (n : Nat) (hn : 9 ≤ n) (q : Fin n × Fin n) (u v : Fin n) (e0 e1 e2 e3 : Int),
     -1 ≤ e0 → e0 ≤ 1 → -1 ≤ e1 → e1 ≤ 1 → -1 ≤ e2 → e2 ≤ 1 → -1 ≤ e3 → e3 ≤ 1 →
     (e3 - 2 * e0 = 1 ∨ e3 - 2 * e0 = -1) →
-    let p0 := liftHBPZ n (by omega) q u v
+    let p0 := liftHBPZ n (pos_of_ge_nine hn) q u v
     let p1 : Fin 4 → Fin n := fun i =>
       let ev : Int := match i with | ⟨0,_⟩ => e0 | ⟨1,_⟩ => e1 | ⟨2,_⟩ => e2 | ⟨3,_⟩ => e3
-      ⟨(((p0 i).val : Int) + ev + n).toNat % n, Nat.mod_lt _ (by omega)⟩
+      ⟨(((p0 i).val : Int) + ev + n).toNat % n, Nat.mod_lt _ (pos_of_ge_nine hn)⟩
     ∃ u' : Fin n, u' ≠ u ∧
-      conflict (strongPow (cycleGraph n) 4) p1 (liftHBPZ n (by omega) q u' v)) ∧
+      conflict (strongPow (cycleGraph n) 4) p1 (liftHBPZ n (pos_of_ge_nine hn) q u' v)) ∧
   (∀ (n : Nat) (hn : 15 ≤ n) (q : Fin n × Fin n) (u v u' v' : Fin n) (s : Int),
     (s = 1 ∨ s = -1) →
     let p1 : Fin 4 → Fin n := fun i =>
       match i with
       | ⟨0,_⟩ => u
       | ⟨1,_⟩ => v
-      | ⟨2,_⟩ => ⟨((q.1.val : Int) + s + n).toNat % n, Nat.mod_lt _ (by omega)⟩
-      | ⟨3,_⟩ => ⟨(2 * u.val + 4 * v.val + q.2.val) % n, Nat.mod_lt _ (by omega)⟩
-    conflict (strongPow (cycleGraph n) 4) p1 (liftHStar n (by omega) q u' v') →
+      | ⟨2,_⟩ => ⟨((q.1.val : Int) + s + n).toNat % n, Nat.mod_lt _ (pos_of_ge_fifteen hn)⟩
+      | ⟨3,_⟩ => ⟨(2 * u.val + 4 * v.val + q.2.val) % n, Nat.mod_lt _ (pos_of_ge_fifteen hn)⟩
+    conflict (strongPow (cycleGraph n) 4) p1 (liftHStar n (pos_of_ge_fifteen hn) q u' v') →
     u' = u ∧ v' = v) ∧
   (ballSizeHStar 19 = 45 ∧ ballSizeHBPZ 19 = 49 ∧
    ballSizeHStar 21 = 45 ∧ ballSizeHBPZ 21 = 49 ∧
