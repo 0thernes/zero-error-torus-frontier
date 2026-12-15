@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import re
 
@@ -72,10 +73,17 @@ def check_identity_and_numbers() -> None:
             txt = p.read_text(encoding="utf-8")
             assert "0thernes LLC" not in txt, f"Disallowed affiliation '0thernes LLC' in {rel}"
 
-    # Verify exact 15-decimal record parity across witnesses.json, CLAIMS.md, README.md, paper/main.tex
+    # Verify exact 15-decimal record parity and closed-form Lovasz theta(C_n) in witnesses.json
     w = json.loads((ROOT / "data" / "witnesses.json").read_text(encoding="utf-8"))
     for k, expected in EXPECTED_RECORDS.items():
-        assert w["records"][k]["certified_15dec_floor"] == expected, f"witnesses.json mismatch for {k}"
+        rec = w["records"][k]
+        assert rec["certified_15dec_floor"] == expected, f"witnesses.json mismatch for {k}"
+        n = int(rec["n"])
+        theta_exact = n * math.cos(math.pi / n) / (1.0 + math.cos(math.pi / n))
+        theta_stored = float(rec["lovasz_upper_bound"])
+        assert abs(theta_stored - theta_exact) < 1e-9, (
+            f"witnesses.json lovasz_upper_bound drift for {k}: stored={theta_stored}, exact={theta_exact:.10f}"
+        )
 
     for rel in ("CLAIMS.md", "README.md", "paper/main.tex"):
         p = ROOT / rel

@@ -14,7 +14,7 @@
       "certified_15dec_floor": "12.344196091426841",
       "certified_target_int": 12344196091426841,
       "baumert_hales_1971_1973": "12.3310604178",
-      "lovasz_upper_bound": "12.3765249048",
+      "lovasz_upper_bound": "12.4505218081",
       "gain_over_baumert_hales": "+0.0131356736",
       "g7_barrier_46875_over_2_fourth_root": "12.3730801342"
     },
@@ -30,7 +30,7 @@
       "certified_15dec_floor": "13.319390984674515",
       "certified_target_int": 13319390984674515,
       "baumert_hales_1971_1973": "13.3176204000",
-      "lovasz_upper_bound": "13.3767343298",
+      "lovasz_upper_bound": "13.4542040870",
       "gain_over_baumert_hales": "+0.0017705847"
     },
     "C29": {
@@ -45,7 +45,7 @@
       "certified_15dec_floor": "14.319949949077991",
       "certified_target_int": 14319949949077991,
       "baumert_hales_1971_1973": "14.3045513000",
-      "lovasz_upper_bound": "14.3769007725",
+      "lovasz_upper_bound": "14.4573752553",
       "gain_over_baumert_hales": "+0.0153986491"
     },
     "C31": {
@@ -60,7 +60,7 @@
       "certified_15dec_floor": "15.308776193986504",
       "certified_target_int": 15308776193986504,
       "baumert_hales_1971_1973": "15.2906289000",
-      "lovasz_upper_bound": "15.3770351639",
+      "lovasz_upper_bound": "15.4601349890",
       "gain_over_baumert_hales": "+0.0181472940"
     }
   },
