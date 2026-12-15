@@ -13,9 +13,9 @@ public import ZeroErrorFrontier.SeparationCalculus
 Machine-checked lower bounds strictly surpassing the 55-year Baumert–Hales (`d = 3`)
 records on four consecutive odd cycles:
 - **T2a (`t2a_c25_world_record`):** `Θ(C₂₅) ≥ 12.344196091426841` (`p = 144`, `H*` 37-coset + 625 ports)
-- **T2b (`t2b_c27_world_record`):** `Θ(C₂₇) ≥ 13.319390984674515` (`p = 2048`, Baumert `31,466` + 88 ports)
+- **T2b (`t2b_c27_lower_bound`, compat alias `t2b_c27_world_record`):** `Θ(C₂₇) ≥ 13.319390984674515` (`p = 2048`, Baumert `31,466` + 88 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `13.32458` per `ERRATA.md`)
 - **T2c (`t2c_c29_world_record`):** `Θ(C₂₉) ≥ 14.319949949077991` (`p = 4`, `H_BPZ` 50-coset `42,050`)
-- **T2d (`t2d_c31_world_record`):** `Θ(C₃₁) ≥ 15.308776193986504` (`p = 2048`, Baumert `54,913` + 133 ports)
+- **T2d (`t2d_c31_lower_bound`, compat alias `t2d_c31_world_record`):** `Θ(C₃₁) ≥ 15.308776193986504` (`p = 2048`, Baumert `54,913` + 133 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `15.30948` per `ERRATA.md`)
 
 All 2,300+ digit inequalities are certified via exact 28-digit monotone lower/upper
 bounding chains so every external proof kernel (`leanchecker`, `con-leche`, `con-ron`,
@@ -1829,7 +1829,8 @@ def lo_c31_7 : Letter → Nat
   | .A => 1099332355847320677444980085 | .D => 1099332355847320677444980085
   | .O => 539524735526544834318016051  | .H => 539524735526544834318016051 | .V => 539524735526544834318016051
 
-/-- **Theorem T2b (`C₂₇` World Record: `Θ(C₂₇) ≥ 13.319390984674515`).** -/
+/-- **Theorem T2b (`C₂₇` Lower Bound: `Θ(C₂₇) ≥ 13.319390984674515`; strictly below Codenotti–Gerace–Resta 2003 `13.32458` per `ERRATA.md`).**
+Retained under the original Palomar identifier `t2b_c27_world_record` for backward compatibility; prefer the alias `t2b_c27_lower_bound`. -/
 theorem t2b_c27_world_record :
     ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 27) 2048) M ∧
       13319390984674515 ^ 2048 ≤ M * (10 ^ 15) ^ 2048 := by
@@ -1871,7 +1872,15 @@ theorem t2b_c27_world_record :
   exact ⟨sumListSizes codeC4a (tupleSz R7.sz 4), hM,
     powLe_finish (powLe_cast_p (p' := 2048) (by decide) hu11) hM_lo (by decide) (by decide)⟩
 
-/-- **Theorem T2d (`C₃₁` World Record: `Θ(C₃₁) ≥ 15.308776193986504`).** -/
+/-- Accurately named alias for `t2b_c27_world_record` (valid `p = 2048` lower bound on `Θ(C₂₇)`,
+below Codenotti–Gerace–Resta 2003 `13.32458`; see `ERRATA.md`). -/
+theorem t2b_c27_lower_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 27) 2048) M ∧
+      13319390984674515 ^ 2048 ≤ M * (10 ^ 15) ^ 2048 :=
+  t2b_c27_world_record
+
+/-- **Theorem T2d (`C₃₁` Lower Bound: `Θ(C₃₁) ≥ 15.308776193986504`; strictly below Codenotti–Gerace–Resta 2003 `15.30948` per `ERRATA.md`).**
+Retained under the original Palomar identifier `t2d_c31_world_record` for backward compatibility; prefer the alias `t2d_c31_lower_bound`. -/
 theorem t2d_c31_world_record :
     ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 31) 2048) M ∧
       15308776193986504 ^ 2048 ≤ M * (10 ^ 15) ^ 2048 := by
@@ -1912,6 +1921,13 @@ theorem t2d_c31_world_record :
   have hu11 := powLe_sq hu10 (sh := 27) (by decide) (U' := 5729155976374735876738290074) (by decide)
   exact ⟨sumListSizes codeC4a (tupleSz R7.sz 4), hM,
     powLe_finish (powLe_cast_p (p' := 2048) (by decide) hu11) hM_lo (by decide) (by decide)⟩
+
+/-- Accurately named alias for `t2d_c31_world_record` (valid `p = 2048` lower bound on `Θ(C₃₁)`,
+below Codenotti–Gerace–Resta 2003 `15.30948`; see `ERRATA.md`). -/
+theorem t2d_c31_lower_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 31) 2048) M ∧
+      15308776193986504 ^ 2048 ≤ M * (10 ^ 15) ^ 2048 :=
+  t2d_c31_world_record
 
 end
 end ZeroErrorFrontier.WorldRecords
