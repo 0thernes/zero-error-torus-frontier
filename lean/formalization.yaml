@@ -27,7 +27,7 @@ project:
       github: 0thernes
       orcid: 0009-0006-8168-9648
   license: Apache-2.0
-  release_version: 1.0.0
+  release_version: 1.1.0
   orcid: 0009-0006-8168-9648
 classification:
   arxiv:
@@ -50,9 +50,9 @@ sources:
     relationship: other
     author_endorsement: participated
     note: >-
-      Companion repository and frozen v1.0.0 preprint (SWHID
+      Companion repository and revised v1.1.0 preprint (initial v1.0.0 SWHID
       swh:1:snp:6794c5e91c92e22925244c886095bc5d12d9fb63). Corrections to the frozen v1.0.0
-      manuscript prose and baseline comparisons are logged in ERRATA.md and LIMITATIONS.md.
+      manuscript prose and baseline comparisons logged in ERRATA.md have been incorporated in v1.1.0.
   - title: Lean-verified lower bounds for the Shannon capacity of odd cycles
     authors:
       - Pjotr Buys

@@ -18,7 +18,7 @@
       "decl": "strongPow",
       "label": "GraphCore (Strong Products & Powers)",
       "deps": [],
-      "line": 62,
+      "line": 60,
       "status": "proved",
       "axioms": [
         "propext",
@@ -35,7 +35,7 @@
       "deps": [
         "GraphCore"
       ],
-      "line": 249,
+      "line": 255,
       "status": "proved",
       "axioms": [
         "propext",
@@ -52,7 +52,7 @@
       "deps": [
         "GraphCore"
       ],
-      "line": 533,
+      "line": 539,
       "status": "proved",
       "axioms": [
         "propext",
@@ -69,7 +69,7 @@
       "deps": [
         "T1a"
       ],
-      "line": 556,
+      "line": 562,
       "status": "proved",
       "axioms": [
         "propext",
@@ -87,7 +87,7 @@
         "T1a",
         "T1b"
       ],
-      "line": 734,
+      "line": 740,
       "status": "proved",
       "axioms": [
         "propext",
@@ -106,7 +106,7 @@
         "T1b",
         "T1c"
       ],
-      "line": 1206,
+      "line": 1221,
       "status": "proved",
       "axioms": [
         "propext",
@@ -123,7 +123,7 @@
       "deps": [
         "GraphCore"
       ],
-      "line": 1693,
+      "line": 1709,
       "status": "proved",
       "axioms": [
         "propext",
@@ -140,7 +140,7 @@
       "deps": [
         "GraphCore"
       ],
-      "line": 260,
+      "line": 265,
       "status": "proved",
       "axioms": [
         "propext",
@@ -157,7 +157,7 @@
       "deps": [
         "GraphCore"
       ],
-      "line": 404,
+      "line": 409,
       "status": "proved",
       "axioms": [
         "propext",
@@ -174,7 +174,7 @@
       "deps": [
         "T3a"
       ],
-      "line": 1071,
+      "line": 1078,
       "status": "proved",
       "axioms": [
         "propext",
@@ -211,7 +211,7 @@
         "T1f",
         "T3c"
       ],
-      "line": 1833,
+      "line": 1834,
       "status": "proved",
       "axioms": [
         "propext",
@@ -248,7 +248,7 @@
         "T1f",
         "T3c"
       ],
-      "line": 1875,
+      "line": 1884,
       "status": "proved",
       "axioms": [
         "propext",
@@ -312,7 +312,7 @@
       "pillar": 4,
       "file": "lean/ZeroErrorFrontier/HaemersParadox.lean",
       "decl": "t4d_haemers_schlafli_paradox",
-      "label": "T4d: Haemers Schl\u00e4fli Paradox (27 > 21)",
+      "label": "T4d: Haemers Schl\u00e4fli Non-Multiplicativity (27 > 21)",
       "deps": [
         "T4a",
         "T4b"

@@ -2,10 +2,10 @@
 # Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1 and scripts/audit-repo.sh.
 standard: "1.2.0"
 name: "zero-error-torus-frontier"
-description: "Zero-Mathlib Lean 4.35.0 six-kernel formalization, multi-language verifiers, and four new odd-cycle Shannon capacity world records (C25, C27, C29, C31)."
+description: "Zero-Mathlib Lean 4.35.0 six-kernel formalization, multi-language verifiers, and four machine-checked odd-cycle Shannon capacity lower bounds (C25, C27, C29, C31)."
 owner: "0thernes"
 year: "2026"
-version: "1.0.0"
+version: "1.1.0"
 archive_id: "0TH-2026-016"
 project_type: research
 stack: [lean4, rust, c11, python, latex]

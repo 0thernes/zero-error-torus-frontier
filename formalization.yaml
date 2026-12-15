@@ -13,7 +13,7 @@ project:
   responsible_maintainers:
   - Alexander Stephen Donahue
   license: Apache-2.0
-  release_version: 1.0.0
+  release_version: 1.1.0
   orcid: 0009-0006-8168-9648
 classification:
   arxiv:
@@ -33,7 +33,7 @@ sources:
   type: original-proof
   relationship: other
   author_endorsement: participated
-  note: Original zero-Mathlib Lean 4.35.0 formalization and preprint (v1.0.0; SWHID swh:1:snp:6794c5e91c92e22925244c886095bc5d12d9fb63).
+  note: Original zero-Mathlib Lean 4.35.0 formalization and preprint (v1.1.0; initial v1.0.0 SWHID swh:1:snp:6794c5e91c92e22925244c886095bc5d12d9fb63).
 - title: The zero error capacity of a noisy channel
   authors:
   - Claude E. Shannon

@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "torus-frontier"
-version = "1.0.0"
-description = "Exact zero-error Shannon capacity verification, quotient-torus packing, 7-letter separation calculus, and Schlafli paradox certificates"
+version = "1.1.0"
+description = "Exact zero-error Shannon capacity verification, quotient-torus packing, 7-letter separation calculus, and Schlafli non-multiplicativity certificates"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"

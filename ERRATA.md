@@ -8,6 +8,10 @@ Any mathematical error, specification gap, citation correction, or numerical rev
 3. Root cause and corrected statement or proof commit SHA.
 4. Impact on downstream bounds in `CLAIMS.md` and `paper/main.tex`.
 
+## 2026-12-15 (`v1.1.0`) resolution of frozen manuscript errata
+
+In `v1.1.0` (2026-12-15), all 13 manuscript prose, baseline-table, attribution, and contract-alignment items below (items 1–13) have been applied directly to `paper/main.tex`, `paper/references.bib`, `dist/Donahue_2026_zero_error_torus_frontier.pdf`, and `dist/arxiv_submission.tar.gz`, together with `VERSION`, `CITATION.cff`, `pyproject.toml`, `repo.yaml`, `formalization.yaml`, `lean/formalization.yaml`, `scripts/build_blueprint.py`, and `docs/site/blueprint-data.json`. Non-breaking Lean aliases `t2b_c27_lower_bound` and `t2d_c31_lower_bound` were added in `lean/ZeroErrorFrontier/WorldRecords.lean` while preserving the existing Palomar comparator target names. The historical 2026-11-26 audit record for `v1.0.0` is preserved verbatim below.
+
 ## 2026-11-26 statement audit
 
 Version affected: `v1.0.0` (released 2026-11-25), audited at commit `af343aaa1701637e23733ac0abd7a8f9b2e22b60`. Audit log: <https://github.com/0thernes/0thernes-research-archive/blob/main/docs/reviews/2026-11-26-statement-audit.md>.

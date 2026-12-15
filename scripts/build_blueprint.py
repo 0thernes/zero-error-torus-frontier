@@ -31,7 +31,7 @@ NODES: list[dict[str, Any]] = [
     {"id": "T4a", "pillar": 4, "file": "lean/ZeroErrorFrontier/HaemersParadox.lean", "decl": "t4a_haemers_rank_theorem", "label": "T4a: Haemers Matrix-Rank Theorem", "deps": ["GraphCore"]},
     {"id": "T4b", "pillar": 4, "file": "lean/ZeroErrorFrontier/HaemersParadox.lean", "decl": "t4b_integer_orthogonal_handle_sandwich", "label": "T4b: Integer Orthogonal-Handle Sandwich", "deps": ["GraphCore"]},
     {"id": "T4c", "pillar": 4, "file": "lean/ZeroErrorFrontier/HaemersParadox.lean", "decl": "t4c_lovasz_pentagon_theorem", "label": "T4c: Exact Lovász Pentagon Θ(C₅) = √5", "deps": ["T4b"]},
-    {"id": "T4d", "pillar": 4, "file": "lean/ZeroErrorFrontier/HaemersParadox.lean", "decl": "t4d_haemers_schlafli_paradox", "label": "T4d: Haemers Schläfli Paradox (27 > 21)", "deps": ["T4a", "T4b"]},
+    {"id": "T4d", "pillar": 4, "file": "lean/ZeroErrorFrontier/HaemersParadox.lean", "decl": "t4d_haemers_schlafli_paradox", "label": "T4d: Haemers Schläfli Non-Multiplicativity (27 > 21)", "deps": ["T4a", "T4b"]},
     {"id": "All", "pillar": 5, "file": "lean/Solution.lean", "decl": "all_frontier_theorems", "label": "Palomar Master Bundle (18 Targets)", "deps": ["T1d", "T2a", "T2b", "T2c", "T2d", "T3b", "T4c", "T4d"]},
 ]
 
@@ -63,7 +63,7 @@ def main() -> None:
         "kernels": ["lean", "leanchecker-paranoid", "lean4lean", "nanoda", "con-leche", "con-ron"],
         "nodes": enriched,
     }
-    OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    OUT_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     print(f"Wrote {len(enriched)} blueprint nodes to {OUT_PATH}")
 
 

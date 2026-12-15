@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Coset-Quotient Compression, Separation-Graph Barriers, and Multi-Kernel Verified Frontiers for Zero-Error Shannon Capacity"
 message: "If you use these formal proofs, verification engines, or manuscript results, please cite this repository."
 type: software
-version: "1.0.0"
-date-released: "2026-11-25"
+version: "1.1.0"
+date-released: "2026-12-15"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/zero-error-torus-frontier"
 url: "https://0thernes.github.io/zero-error-torus-frontier/"

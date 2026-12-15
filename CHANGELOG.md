@@ -3,6 +3,12 @@
 All notable changes to `zero-error-torus-frontier` are documented in this file.
 Format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning 2.0.0.
 
+## [1.1.0] - 2026-12-15
+
+### Fixed
+- **Paper & Frozen PDF (`paper/main.tex`, `paper/references.bib`, `dist/Donahue_2026_zero_error_torus_frontier.pdf`, `dist/arxiv_submission.tar.gz`):** Resolved all `v1.0.0` prose/table errata logged in `ERRATA.md` (items 1–13): replaced "four world records" with accurate Codenotti–Gerace–Resta (2003, Table 1, $d=4$) comparisons showing $C_{25}, C_{29}$ above CGR and $C_{27}, C_{31}$ below CGR; added CGR (2003) and BPZ `shannon-capacity-lean` bibliography entries; corrected Lovász $\vartheta(C_n)$ decimals in Table 2 and `data/witnesses.json`; moved external last-digit tightness out of Theorem T2; removed "Open Problem #2 of Tandon", "first", and "paradox" overclaims; aligned Theorem T1c and T4b ($\|w_v\|^2 = D$) hypotheses verbatim with Lean `Challenge.lean`; and updated Table 1 to cite the accurate Lean aliases `t2b_c27_lower_bound` and `t2d_c31_lower_bound`.
+- **Metadata & Manifests:** Bumped `VERSION`, `CITATION.cff`, `pyproject.toml`, `repo.yaml`, and `formalization.yaml` to `1.1.0`, updated `repo.yaml` description, and refreshed `MANIFEST.sha256` & `data/MANIFEST.sha256`.
+
 ## [1.0.0] - 2026-11-25
 
 > **Correction (2026-11-26):** this entry keeps the `v1.0.0` wording. An independent statement audit found that: T3c does not resolve any published open problem (it is a two-alphabet form of the BPZ combining rule, Tandon arXiv:2608.30273, Proposition 1); the $C_{27}$ and $C_{31}$ lower bounds are below values published in 2003 (Codenotti–Gerace–Resta, Table 1), so only the $C_{25}$ and $C_{29}$ bounds exceed the largest published values found; "first" for T4d rests on no priority search, and T4d is Haemers's Schläfli-graph example rather than a "paradox"; and the Lean values are $12.344196091426841$, $13.319390984674515$, $14.319949949077991$, $15.308776193986504$, not the decimals printed below. See [`ERRATA.md`](ERRATA.md).

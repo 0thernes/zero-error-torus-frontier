@@ -50,7 +50,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{November 25, 2026}
+\date{December 15, 2026 (\texttt{v1.1.0}; initial \texttt{v1.0.0} released November 25, 2026)}
 \subjclass[2020]{Primary 05C69, 94A24; Secondary 05C76, 05C50, 68V20}
 \keywords{Shannon capacity, odd cycles, strong graph product, coset-quotient compression, separation calculus, Haemers bound, Schläfli graph, Lean 4 formal verification}
 
@@ -58,14 +58,15 @@
 
 \begin{abstract}
 We establish four interconnected, fully machine-verified advances on the zero-error Shannon capacity of odd cycles and strong graph products.
-First, we introduce an algebraic \emph{coset-quotient compression} theory for four-dimensional discrete tori $C_n^{\sprod 4}$: quotienting by two-dimensional subgroups compresses $n^2$-word cosets to single points in two-dimensional quotient tori, proves exact double-counting quotient ceilings, and reveals a sharp structural dichotomy between the classic subgroup $\Hbpz = \langle(1,0,0,2),(0,1,2,0)\rangle$ (forbidden ball size $49$, intra-coset port obstruction) and a newly discovered subgroup $\Hstar = \langle(1,0,0,2),(0,1,0,4)\rangle$ (forbidden ball size $45$, unconditional intra-coset privacy for all odd $n \ge 15$). From this framework we construct two infinite exact-ceiling code families: a helical $\Hbpz$ family for $C_{4m+1}$ ($m \equiv 0,1 \pmod 4$) and an $\Hstar$ staircase family for $C_{8k+1}$ that automatically generates $n^2$-port liftable systems for every odd $k \ge 3$ ($C_{25}, C_{41}, C_{57}, \dots$), alongside a locally-injective Baumert pullback homomorphism $C_{p+2}^{\sprod d} \to C_p^{\sprod d}$ with exact factored cardinality.
-Second, combining these algebraic bases with certified port systems and pure-kernel recursive substitution tables, we prove four new world-record lower bounds surpassing the 1971--1973 Baumert--Hales benchmarks:
+First, we introduce an algebraic \emph{coset-quotient compression} theory for four-dimensional discrete tori $C_n^{\sprod 4}$: quotienting by two-dimensional subgroups compresses $n^2$-word cosets to single points in two-dimensional quotient tori, proves double-counting quotient upper bounds, and reveals a sharp structural dichotomy between the classic subgroup $\Hbpz = \langle(1,0,0,2),(0,1,2,0)\rangle$ (forbidden ball size $49$ at $n\in\{19,21,23,25\}$, intra-coset port obstruction for $n\ge 9$) and the subgroup $\Hstar = \langle(1,0,0,2),(0,1,0,4)\rangle$---which we did not find in the literature we consulted---(forbidden ball size $45$ at $n\in\{19,21,23,25\}$, intra-coset privacy for $(0,0,\pm 1,0)$ for all $n \ge 15$). From this framework we construct two infinite coset-union families meeting the quotient upper bounds: a helical $\Hbpz$ family for $C_{4m+1}$ ($m \equiv 0,1 \pmod 4$) and an $\Hstar$ staircase family for $C_{8k+1}$ (whose cardinalities match Codenotti--Gerace--Resta~2003 and Baumert et al.~1971, while providing a coset structure that generates $n^2$-port liftable systems for every odd $k \ge 3$: $C_{25}, C_{41}, C_{57}, \dots$), alongside a locally-injective Baumert pullback homomorphism $C_{p+2}^{\sprod d} \to C_p^{\sprod d}$ (with exact factored cardinality proved in a separate Lean declaration outside the comparator contract).
+Second, combining these algebraic bases with certified port systems and pure-kernel recursive substitution tables following the Buys--Polak--Zuiddam framework~\cite{bpz2026lean,bpz2026repo}, we prove four machine-checked odd-cycle lower bounds:
 $\Theta(C_{25}) \ge 12.344196091426841$ ($p=144$),
 $\Theta(C_{27}) \ge 13.319390984674515$ ($p=2048$),
-$\Theta(C_{29}) \ge 14.319949949077991$ ($p=4$, exact quotient ceiling), and
+$\Theta(C_{29}) \ge 14.319949949077991$ ($p=4$), and
 $\Theta(C_{31}) \ge 15.308776193986504$ ($p=2048$).
-Third, we uncover the combinatorial anatomy of the seven-letter separation graph $G_7$ underlying recursive capacity lifts: $G_7$ contains an induced chordless $C_5$, satisfies $\Theta(G_7) = \alpha(G_7) = \bar{\chi}(G_7) = 3$, obeys a sharp weighted fractional-clique-cover barrier ($46875/2$ for $C_{25}$'s 625-port profile), and generalizes to a two-sided heterogeneous composition theorem resolving Open Problem~\#2 of Tandon (\texttt{arXiv:2608.30273}).
-Fourth, we develop a zero-Mathlib algebraic theory of upper bounds---the general Haemers rank theorem over any field, an exact integer orthogonal-handle sandwich theorem avoiding floating-point arithmetic, Lovász's $\Theta(C_5)=\sqrt{5}$ via an exact $\Z[\sqrt{5}]$ Gram idempotent, and the first zero-Mathlib, six-kernel verified proof of Haemers's 1979 Schläfli super-multiplicativity paradox ($\Theta(G_{27})\le 3$, $\Theta(\overline{G_{27}})\le 7$, $\Theta(G_{27}\sprod\overline{G_{27}})\ge 27 > 21$).
+Those for $C_{25}$ and $C_{29}$ exceed the largest published values we found (Codenotti--Gerace--Resta~2003, Table~1~\cite{codenotti2003some}: $23125^{1/4}$ and $42017^{1/4}$), while those for $C_{27}$ and $C_{31}$ lie below the fourth-power values in the same table ($31522^{1/4}$ and $54934^{1/4}$).
+Third, we formalize the combinatorial properties of the seven-letter separation graph $G_7$ underlying recursive capacity lifts: $\alpha(G_7) \ge 3$ and $\alpha(G_7^{\sprod d}) \le 3^d$ via a $3$-clique cover (whence $\Theta(G_7) = 3$ outside Lean), $G_7$ contains an induced chordless $C_5$, weighted separation codes obey a fractional-clique-cover upper bound of $(46875/2)^{1/4}$ for $C_{25}$'s 625-port profile, and a two-alphabet, two-graph form of the BPZ / Tandon Proposition~1 combining rule~\cite{bpz2026repo,tandon2026strengthening} is machine-checked together with five BPZ substitution tables (the two-sided extension of Tandon's Theorem~1 left to future work is not addressed).
+Fourth, we develop a zero-Mathlib algebraic theory of upper bounds---the general Haemers rank theorem over any field, an exact integer orthogonal-handle sandwich theorem avoiding floating-point arithmetic, integer power inequalities $\alpha(C_5^{\sprod 2})\ge 5$ and $\alpha(C_5^{\sprod d})^2 \le 5^d$ via an exact $\Z[\sqrt{5}]$ Gram idempotent (implying Lovász's $\Theta(C_5)=\sqrt{5}$ outside Lean), and a zero-Mathlib, six-kernel-checked proof of Haemers's 1979 Schläfli-graph non-multiplicativity example ($\alpha(G_{27}^{\sprod d})\le 3^d$, $\alpha(\overline{G_{27}}^{\sprod d})\le 7^d$, $\alpha(G_{27}\sprod\overline{G_{27}})\ge 27 > 21$).
 Every theorem is formalized in standalone Lean~4.35.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and strict axioms $\subseteq\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$, replayed across six independent proof kernels and differentially audited in Rust, ISO~C11, and exact-arithmetic Python. Determining exact $\Theta(C_n)$ for odd $n \ge 7$ remains explicitly open.
 \end{abstract}
 
@@ -79,14 +80,14 @@ Introduced by Shannon~\cite{shannon1956zero}, the zero-error capacity of a finit
 \]
 where $G \sprod H$ denotes the \emph{strong product} (two distinct pairs $(u_1,v_1)\neq(u_2,v_2)$ are adjacent iff both coordinates are equal or adjacent) and $\alpha(\cdot)$ is the independence number. Despite seven decades of progress---including the classical three-dimensional odd-cycle packings of Baumert et al.~\cite{baumert1971combinatorial} and Hales~\cite{hales1973numerical}, Lovász's semidefinite $\vartheta$-function settling $\Theta(C_5)=\sqrt{5}$~\cite{lovasz1979shannon}, Haemers's matrix-rank bound refuting multiplicativity via the Schläfli graph~\cite{haemers1979some}, Schrijver's strengthening~\cite{schrijver1979comparison}, Alon's union non-additivity~\cite{alon1998shannon}, Bohman's limit theorems~\cite{bohman2003limit,bohman2005limit2,bohman2003nontrivial}, Alon--Lubetzky's power-sequence theory~\cite{alon2006shannon}, and Zuiddam's asymptotic spectrum framework~\cite{zuiddam2019asymptotic}---the exact value of $\Theta(C_n)$ remains open for every odd $n \ge 7$.
 
-In 2025--2026, explicit lower bounds for small odd cycles underwent a dramatic acceleration: Mathew--Östergård~\cite{mathew2017new} and Polak--Schrijver~\cite{polak2019new} introduced stabilizer-guided and circular-graph packings; Buys, Polak, and Zuiddam (BPZ) developed group-theoretic lattice packings~\cite{bpz2025group} and formalized recursive port-calculus lifts for $C_7, C_{11}, C_{13}, C_{15}, C_{19}, C_{21}, C_{23}$ in Lean~\cite{bpz2026lean}; Itty et al.~\cite{itty2026improved} and Gao~\cite{gao2026recursive} introduced recursive product gadgets for $C_7$; and Tandon~\cite{tandon2026strengthening} formalized heterogeneous propagation rules while posing the problem of general multi-alphabet heterogeneous composition.
+In 2003--2026, explicit lower bounds for small odd cycles underwent sustained acceleration: Codenotti, Gerace, and Resta~\cite{codenotti2003some} obtained four-dimensional packings up to $C_{57}$ (including $\alpha(C_{25}^{\sprod 4})\ge 23125$, $\alpha(C_{27}^{\sprod 4})\ge 31522$, $\alpha(C_{29}^{\sprod 4})\ge 42017$, $\alpha(C_{31}^{\sprod 4})\ge 54934$); Mathew--Östergård~\cite{mathew2017new} and Polak--Schrijver~\cite{polak2019new} introduced stabilizer-guided and circular-graph packings; Buys, Polak, and Zuiddam (BPZ) developed group-theoretic lattice packings~\cite{bpz2025group} and formalized coset codes, $C_{21}\to C_{23}$ expansion-plus-ports lifts, and recursive port-calculus tables for $C_7, C_{11}, C_{13}, C_{15}, C_{19}, C_{21}, C_{23}$ in Lean~\cite{bpz2026lean,bpz2026repo}; Itty et al.~\cite{itty2026improved} and Gao~\cite{gao2026recursive} introduced recursive product gadgets for $C_7$; and Tandon~\cite{tandon2026strengthening} formalized heterogeneous propagation rules and mentions, as a direction for future work, a two-sided extension of his heterogeneous product theorem.
 
-However, four fundamental gaps persisted:
+However, four concrete gaps remained:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item \emph{Beyond $C_{23}$:} For every odd cycle $C_n$ with $n \ge 25$, the best known lower bounds in the literature remained the 55-year-old three-dimensional Baumert--Hales packings~\cite{baumert1971combinatorial,hales1973numerical}.
-  \item \emph{Why BPZ's subgroup stalls on ports:} No algebraic explanation existed for why the natural subgroup $\Hbpz = \langle(1,0,0,2),(0,1,2,0)\rangle$ produces zero shiftable ports on tight quotient packings such as $Q_{21}$, nor whether a better two-dimensional subgroup exists.
-  \item \emph{Separation-graph structure and limits:} The seven-letter separation calculus driving recursive lifts lacked an exact graph-theoretic characterization, a general weighted upper barrier on achievable lifts, and a machine-checked proof of general two-sided heterogeneous composition.
-  \item \emph{Minimal-TCB verification of upper bounds and paradoxes:} Formalizations of Lovász $\vartheta(C_5)=\sqrt{5}$ and Haemers's Schläfli paradox~\cite{haemers1979some} either did not exist in proof assistants or relied on massive real-analysis stacks and unverified \texttt{native\_decide} compiler trust.
+  \item \emph{Machine-checked lower bounds beyond $C_{23}$:} For odd $n \ge 25$, the largest published values we are aware of are those of Codenotti, Gerace, and Resta~\cite[Table~1]{codenotti2003some}, and no machine-checked Lean lower bounds existed above $C_{23}$.
+  \item \emph{Why BPZ's subgroup stalls on ports:} No algebraic explanation was formalized for why the natural subgroup $\Hbpz = \langle(1,0,0,2),(0,1,2,0)\rangle$ produces zero shiftable ports on tight quotient packings such as $Q_{21}$, nor whether a two-dimensional subgroup with a smaller quotient ball exists.
+  \item \emph{Separation-graph structure and bounds:} The seven-letter separation calculus driving recursive lifts lacked a machine-checked graph-theoretic capacity bound, a weighted fractional-clique-cover upper bound on achievable lifts, and a zero-Mathlib, \texttt{native\_decide}-free formalization of the two-alphabet combining rule and five BPZ tables.
+  \item \emph{Minimal-TCB verification of classical upper bounds:} Zero-Mathlib, \texttt{native\_decide}-free formalizations of the integer power bounds underlying Lovász's $\Theta(C_5)=\sqrt{5}$ and Haemers's 1979 Schläfli-graph non-multiplicativity example~\cite{haemers1979some} avoided massive real-analysis stacks and unverified compiler trust.
 \end{enumerate}
 
 This paper closes all four gaps inside a single self-contained, zero-Mathlib Lean~4.35.0 library (\texttt{ZeroErrorFrontier}, archive ID \texttt{0TH-2026-016}) built on Lean~4~\cite{demoura2021lean4} and verified across six independent proof kernels with zero \texttt{sorry}, zero \texttt{native\_decide}, and strict standard axioms.
@@ -100,33 +101,33 @@ Every substantive claim is classified into one of three explicit epistemic class
 
 \begin{table}[t]
 \centering
-\caption{Claims ledger and statement-fidelity audit mapping every theorem to its exact zero-Mathlib Lean~4.35.0 declaration (verified in \texttt{results/lean\_axioms.txt}, 32/32 targets).}\label{tab:fidelity}
+\caption{Claims ledger and statement-fidelity audit mapping every theorem to its exact zero-Mathlib Lean~4.35.0 declaration (verified in \texttt{results/lean\_axioms.txt}, 32/32 targets; items marked~$*$ also reference companion declarations outside \texttt{comparator.json}).}\label{tab:fidelity}
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 ID & Paper Result & Lean Declaration & Class \\
 \midrule
 T1a & Coset-quotient compression ($n^2$-to-1) & \lean{t1a_coset_quotient_compression} & \texttt{[LEAN-6K]} \\
-T1b & Exact double-counting ceilings & \lean{t1b_exact_quotient_ceilings} & \texttt{[LEAN-6K]} \\
+T1b & Double-counting quotient bounds & \lean{t1b_exact_quotient_ceilings} & \texttt{[LEAN-6K]} \\
 T1c & $\Hbpz$ obstruction vs.\ $\Hstar$ 45-ball & \lean{t1c_intracoset_obstruction_and_hstar_flexibility} & \texttt{[LEAN-6K]} \\
 T1d & Infinite helical $\Hbpz$ family & \lean{t1d_infinite_helical_hbpz_family} & \texttt{[LEAN-6K]} \\
-T1e & Infinite $\Hstar$ family \& $n^2$ ports & \lean{t1e_infinite_hstar_family_and_ports} & \texttt{[LEAN-6K]} \\
-T1f & Baumert pullback homomorphism & \lean{t1f_baumert_pullback_homomorphism} & \texttt{[LEAN-6K]} \\
+T1e & Infinite $\Hstar$ family (\& $n^2$ ports$^*$) & \lean{t1e_infinite_hstar_family_and_ports} & \texttt{[LEAN-6K]} \\
+T1f & Baumert pullback homomorphism$^*$ & \lean{t1f_baumert_pullback_homomorphism} & \texttt{[LEAN-6K]} \\
 \addlinespace[2pt]
 T2a & $\Theta(C_{25})\ge 12.344196091426841$ & \lean{t2a_c25_world_record} & \texttt{[LEAN-6K]} \\
-T2b & $\Theta(C_{27})\ge 13.319390984674515$ & \lean{t2b_c27_world_record} & \texttt{[LEAN-6K]} \\
+T2b & $\Theta(C_{27})\ge 13.319390984674515$ & \lean{t2b_c27_lower_bound} & \texttt{[LEAN-6K]} \\
 T2c & $\Theta(C_{29})\ge 14.319949949077991$ & \lean{t2c_c29_world_record} & \texttt{[LEAN-6K]} \\
-T2d & $\Theta(C_{31})\ge 15.308776193986504$ & \lean{t2d_c31_world_record} & \texttt{[LEAN-6K]} \\
+T2d & $\Theta(C_{31})\ge 15.308776193986504$ & \lean{t2d_c31_lower_bound} & \texttt{[LEAN-6K]} \\
 \addlinespace[2pt]
-T3a & Induced $C_5\subset G_7$ \& $\Theta(G_7)=3$ & \lean{t3a_g7_induced_c5_and_exact_capacity} & \texttt{[LEAN-6K]} \\
-T3b & Weighted fractional-clique barrier & \lean{t3b_weighted_fractional_clique_barrier} & \texttt{[LEAN-6K]} \\
-T3c & Heterogeneous comp.\ \& pure tables & \lean{t3c_heterogeneous_composition_and_tables} & \texttt{[LEAN-6K]} \\
+T3a & $\Theta(G_7)=3$ (3-clique) \& $C_5\subset G_7$ & \lean{t3a_g7_induced_c5_and_exact_capacity} & \texttt{[LEAN-6K]} \\
+T3b & Weighted fractional-clique bound & \lean{t3b_weighted_fractional_clique_barrier} & \texttt{[LEAN-6K]} \\
+T3c & Two-alphabet rule \& 5 BPZ tables & \lean{t3c_heterogeneous_composition_and_tables} & \texttt{[LEAN-6K]} \\
 \addlinespace[2pt]
 T4a & Haemers rank bound (any field) & \lean{t4a_haemers_rank_theorem} & \texttt{[LEAN-6K]} \\
 T4b & Integer orthogonal-handle sandwich & \lean{t4b_integer_orthogonal_handle_sandwich} & \texttt{[LEAN-6K]} \\
-T4c & Lovász pentagon $\Theta(C_5)=\sqrt{5}$ & \lean{t4c_lovasz_pentagon_theorem} & \texttt{[LEAN-6K]} \\
-T4d & Haemers Schläfli paradox ($27>21$) & \lean{t4d_haemers_schlafli_paradox} & \texttt{[LEAN-6K]} \\
+T4c & Lovász pentagon ($\Theta(C_5)=\sqrt{5}$) & \lean{t4c_lovasz_pentagon_theorem} & \texttt{[LEAN-6K]} \\
+T4d & Haemers Schläfli example ($27>21$) & \lean{t4d_haemers_schlafli_paradox} & \texttt{[LEAN-6K]} \\
 \addlinespace[2pt]
 EX1 & Exhaustive $n^4$ 2D subgroup scan & Rust/Python exact audit ($n\in\{19,21,23,25\}$) & \texttt{[EXACT-COMP]} \\
 O-1 & Exact $\Theta(C_n)$ for odd $n \ge 7$ & \emph{Not claimed solved (Mega-Atlas CS-049)} & \texttt{[OPEN]} \\
@@ -195,33 +196,37 @@ Why does $\Hstar$ outperform $\Hbpz$ on recursive port lifts even when both atta
 \begin{theorem}[T1c: Intra-Coset Privacy Obstruction vs.\ $\Hstar$ Flexibility Dichotomy]\label{thm:t1c}
 Let $e = (e_0,e_1,e_2,e_3) \in \{-1,0,1\}^4$ be a candidate port-handle offset from an owner $x \in I = Q + H$ to its shifted handle $x + e \notin I$.
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-  \item \textbf{($\Hbpz$ Obstruction.)} Suppose $n \ge 5$ and $e \in \{-1,0,1\}^4$ produces a unit quotient shift $\pi_{\Hbpz}(e) = (\delta_y,\delta_z)$ with $|\delta_y| = 1$ or $|\delta_z| = 1$ (e.g., $(0,0,\pm 1,0)$ or $(0,0,0,\pm 1)$). Then there exists a nonzero subgroup element $h \in \Hbpz \setminus \{0\}$ such that $x + e$ conflicts with $x + h \in x + \Hbpz$. Consequently, no shift of quotient step $1$ can be intra-coset private in $Q + \Hbpz$.
-  \item \textbf{($\Hstar$ Unconditional Flexibility.)} For every $n \ge 15$, the unit shift $e^* = (0,0,-1,0)$ satisfies $x + e^* \not\sim x + h$ for every nonzero $h \in \Hstar \setminus \{0\}$, and moreover $|B_Q(\Hstar)| = 45 < 49 = |B_Q(\Hbpz)|$ for all $n \ge 15$.
+  \item \textbf{($\Hbpz$ Obstruction.)} For every $n \ge 9$, if $e \in \{-1,0,1\}^4$ satisfies $e_3 - 2e_0 \equiv \pm 1 \pmod n$, then there exists a nonzero subgroup element $h \in \Hbpz \setminus \{0\}$ such that $x + e$ conflicts with $x + h \in x + \Hbpz$. (The symmetric branch $e_2 - 2e_1 \equiv \pm 1 \pmod n$ follows identically in prose using $\pm(0,1,2,0)$; the Lean contract \lean{T1cStmt} states the $e_3 - 2e_0 = \pm 1$ branch with $n \ge 9$.)
+  \item \textbf{($\Hstar$ Flexibility and Ball Sizes.)} For every $n \ge 15$, the unit shifts $e^* = (0,0,\pm 1,0)$ satisfy $x + e^* \not\sim x + h$ for every nonzero $h \in \Hstar \setminus \{0\}$. Moreover, evaluating the quotient-ball counting functions at $n \in \{19,21,23,25\}$ gives $|B_Q(\Hstar)| = 45 < 49 = |B_Q(\Hbpz)|$ (and directly from the proof of Theorem~\ref{thm:t1a}, $B_Q(\Hstar)=[-1,1]\times[-7,7]$ of size $45$ and $B_Q(\Hbpz)=[-3,3]^2$ of size $49$ for all $n \ge 15$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For (i), suppose $\delta_y = e_2 - 2e_1 = 1$. Since $e_1,e_2 \in \{-1,0,1\}$, the only two possibilities are $(e_1,e_2) = (0,1)$, where $h = (0,1,2,0) \in \Hbpz \setminus \{0\}$ gives $(e_1-1,e_2-2) = (-1,-1) \in \{-1,0,1\}^2$, and $(e_1,e_2) = (-1,-1)$, where $h = (0,-1,-2,0) \in \Hbpz \setminus \{0\}$ gives $(e_1+1,e_2+2) = (0,1) \in \{-1,0,1\}^2$. In both cases $e - h \in \{-1,0,1\}^4$, so $x+e$ conflicts with a second member $x+h$ of its own coset. The cases $\delta_y=-1$ and $|\delta_z|=1$ follow symmetrically using $\pm(0,1,2,0)$ and $\pm(1,0,0,2)$.
-For (ii), if $e^* - h \in B_1$ with $h = (a,b,0,2a+4b) \in \Hstar$, then $a,b \in \{-1,0,1\}$ and $-1 - 0 \in \{-1,0,1\}$, while $0 - (2a+4b) \in \{-1,0,1\} \pmod n$. Since $|2a+4b| \le 6$ and $n \ge 15$, $2a+4b \in \{-1,0,1\}$ holds in $\Z$, forcing evenness $2a+4b=0$ and hence $a=b=0$, so $h=0$.
+For (i), suppose $\delta_z = e_3 - 2e_0 = 1$. Since $e_0,e_3 \in \{-1,0,1\}$, the only two possibilities are $(e_0,e_3) = (0,1)$, where $h = (1,0,0,2) \in \Hbpz \setminus \{0\}$ gives $(e_0-1,e_3-2) = (-1,-1) \in \{-1,0,1\}^2$, and $(e_0,e_3) = (-1,-1)$, where $h = (-1,0,0,-2) \in \Hbpz \setminus \{0\}$ gives $(e_0+1,e_3+2) = (0,1) \in \{-1,0,1\}^2$. In both cases $e - h \in \{-1,0,1\}^4$, so $x+e$ conflicts with a second member $x+h$ of its own coset. The case $\delta_z = -1$ is symmetric via $\pm(1,0,0,2)$ (and $|\delta_y|=1$ via $\pm(0,1,2,0)$).
+For (ii), if $e^* - h \in B_1$ with $e^* = (0,0,\pm 1,0)$ and $h = (a,b,0,2a+4b) \in \Hstar$, then $a,b \in \{-1,0,1\}$ and $\pm 1 - 0 \in \{-1,0,1\}$, while $0 - (2a+4b) \in \{-1,0,1\} \pmod n$. Since $|2a+4b| \le 6$ and $n \ge 15$, $2a+4b \in \{-1,0,1\}$ holds in $\Z$, forcing evenness $2a+4b=0$ and hence $a=b=0$, so $h=0$.
 \end{proof}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig2_hbpz_vs_hstar_torus.pdf}
-  \caption{Side-by-side comparison on the $25\times 25$ quotient torus $\Z_{25}^2$ (Theorem~\ref{thm:t1c}). (a)~The classical $\Hbpz$ subgroup has a $7\times 7$ forbidden ball ($|B_Q|=49$) and suffers the intra-coset privacy obstruction on unit quotient shifts. (b)~Our newly discovered $\Hstar = \langle(1,0,0,2),(0,1,0,4)\rangle$ shrinks the forbidden ball to $3\times 15$ ($|B_Q|=45$), attains the same exact $37$-coset ceiling ($23{,}125$ words), and unlocks $625$ simultaneous $\Hstar$-invariant ports via the unconditionally private handle $p_1 = (24,0)$ and shifted auxiliary set $X_q = Q^* + (1,-1)$.}\label{fig:torus}
+  \caption{Side-by-side comparison on the $25\times 25$ quotient torus $\Z_{25}^2$ (Theorem~\ref{thm:t1c}). (a)~The classical $\Hbpz$ subgroup has a $7\times 7$ forbidden ball ($|B_Q|=49$) and suffers the intra-coset privacy obstruction on unit quotient shifts. (b)~The subgroup $\Hstar = \langle(1,0,0,2),(0,1,0,4)\rangle$ shrinks the forbidden ball to $3\times 15$ ($|B_Q|=45$), attains the same $37$-coset ceiling ($23{,}125$ words), and unlocks $625$ simultaneous $\Hstar$-invariant ports via the private handle $p_1 = (24,0)$ and shifted auxiliary set $X_q = Q^* + (1,-1)$.}\label{fig:torus}
 \end{figure}
 
-Armed with Theorems~\ref{thm:t1a}--\ref{thm:t1c}, we construct two explicit infinite exact-ceiling code families and a general Baumert pullback lift.
+Armed with Theorems~\ref{thm:t1a}--\ref{thm:t1c}, we construct two explicit infinite coset-union families meeting the Theorem~\ref{thm:t1b} upper bounds and a general Baumert pullback lift.
 
-\begin{theorem}[T1d: Infinite Exact-Ceiling $\Hbpz$ Helical Family]\label{thm:t1d}
+\begin{theorem}[T1d: Infinite Helical $\Hbpz$ Family]\label{thm:t1d}
 Let $m \ge 5$ with $m \equiv 0$ or $m \equiv 1 \pmod 4$, set $n = 4m+1$ and $M = m^2 + \lfloor m/4 \rfloor = \lfloor n\lfloor n/4\rfloor/4\rfloor$. Then the explicit helical set
 \[
   Q_m \;=\; \Bigl\{\bigl(\lfloor t n / M \rfloor,\; 4t \bmod n\bigr) : 0 \le t < M\Bigr\} \;\subset\; \Z_n^2
 \]
-is independent in $(C_n^3)^{\sprod 2}$, attains the exact Theorem~\ref{thm:t1b} ceiling, and lifts via $\Hbpz$ to $\alpha(C_{4m+1}^{\sprod 4}) \ge M (4m+1)^2$.
+is independent in $(C_n^3)^{\sprod 2}$, meets the Theorem~\ref{thm:t1b} upper bound, and lifts via $\Hbpz$ to $\alpha(C_{4m+1}^{\sprod 4}) \ge M (4m+1)^2$.
 \end{theorem}
 
-\begin{theorem}[T1e: Infinite Exact-Ceiling $\Hstar$ Family and Automatic $n^2$-Port Systems]\label{thm:t1e}
+\begin{remark}[Prior-work attribution for Theorems~\ref{thm:t1d} and~\ref{thm:t1e}]
+For $m \equiv 0 \pmod 4$ in Theorem~\ref{thm:t1d}, the cardinality $(n^4 - n^3)/16$ matches the classical Baumert et al.~\cite{baumert1971combinatorial} value quoted in Codenotti--Gerace--Resta~\cite[p.~246]{codenotti2003some}; at $m=5$ ($n=21$, $11{,}466$ words), the packing appears in the BPZ Lean repository~\cite{bpz2026repo} (\lean{ShannonBounds/CosetC21.lean}), while the explicit helical family provides new uniform coset witnesses for $n \equiv 5 \pmod{16}$, $n \ge 37$. In Theorem~\ref{thm:t1e}, all base cardinalities $M_k n^2$ are previously published: for even $k$ they equal $(n^4-n^3)/16$~\cite{baumert1971combinatorial}, and for odd $k$ they equal $n^2(n^2-n-8)/16$, matching Theorem~1 ($d=3$) and Table~1 of Codenotti--Gerace--Resta~\cite{codenotti2003some} at $n=25,41,57$. What is new here is the two-dimensional $\Hstar$ coset description and the automatic $n^2$-port liftability pattern for every odd $k \ge 3$.
+\end{remark}
+
+\begin{theorem}[T1e: Infinite $\Hstar$ Family and Automatic $n^2$-Port Systems]\label{thm:t1e}
 Let $k \ge 3$, $n = 8k+1$, and $M_k = 4k^2 + \lfloor k/2 \rfloor = \lfloor n\lfloor n/8\rfloor/2\rfloor$. Define $Q^*_k = \{(y_k(t), z_k(t)) : 0 \le t < M_k\} \subset \Z_n^2$ by:
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
   \item for even $k$: $y_k(t) = \lfloor t / (k/2)\rfloor$ and $z_k(t) = 8t \bmod n$;
@@ -230,7 +235,7 @@ Let $k \ge 3$, $n = 8k+1$, and $M_k = 4k^2 + \lfloor k/2 \rfloor = \lfloor n\lfl
     z_k(t) \;=\; \Bigl(8t + \mathbf{1}[0<t] + \mathbf{1}[k^2<t] + \mathbf{1}[2k^2<t] + \mathbf{1}[3k^2<t]\Bigr) \bmod n.
   \]
 \end{itemize}
-Then $Q^*_k$ is independent in $C_n \sprod C_n^7$ and attains the exact ceiling $M_k$ for every $k \ge 3$ ($\alpha(C_{8k+1}^{\sprod 4}) \ge M_k n^2$). Moreover, for every \emph{odd} $k = 2j+1 \ge 3$ ($n = 16j+9 \in \{25,41,57,\dots\}$), taking owner coset $p_0 = (0,0)$, handle coset $p_1 = (n-1,0)$, and shifted auxiliary set $X_q = Q^*_k + (1,-1)$ yields an $\Hstar$-invariant \lean{RichPortSystem} in $C_n^{\sprod 4}$ with exact parameters
+Then $Q^*_k$ is independent in $C_n \sprod C_n^7$ and meets the upper bound $M_k$ for every $k \ge 3$ ($\alpha(C_{8k+1}^{\sprod 4}) \ge M_k n^2$; this forms the comparator contract \lean{T1eStmt}). Moreover---proved in separate Lean declarations \lean{hstarOddRichPortSystem} and \lean{hstarOddRichPortSystem_sz} on the same three standard axioms, outside \lean{comparator.json}---for every \emph{odd} $k = 2j+1 \ge 3$ ($n = 16j+9 \in \{25,41,57,\dots\}$), taking owner coset $p_0 = (0,0)$, handle coset $p_1 = (n-1,0)$, and shifted auxiliary set $X_q = Q^*_k + (1,-1)$ yields an $\Hstar$-invariant \lean{RichPortSystem} in $C_n^{\sprod 4}$ with exact parameters
 \[
   (N,\, d,\, \eta,\, |A|,\, |D|) \;=\; \bigl(M_k n^2,\; n^2,\; (M_k - 2)n^2,\; n^2,\; n^2\bigr).
 \]
@@ -238,8 +243,8 @@ Then $Q^*_k$ is independent in $C_n \sprod C_n^7$ and attains the exact ceiling 
 
 Note how remarkable the odd-$k$ staircase in Theorem~\ref{thm:t1e} is: because $|A|=|D|=d=n^2$ (minimal possible footprint ratio $1{:}1{:}1$), the $4$-jump phase shift creates a single isolated collision between $p_1 = (n-1,0)$ and $X_q$ at index $t_D = 4k^2 - (j+1)$ (for $k=3$, $t_D = 34$, point $(22,1)$), making the entire $n^2$-element coset $(0,0)+\Hstar$ simultaneously port-active across an infinite arithmetic progression of odd cycles.
 
-\begin{theorem}[T1f: Baumert Pullback Homomorphism and Exact Factored Cardinality]\label{thm:t1f}
-For every $p \ge 5$, define $\varphi : \Z_{p+2} \to \Z_p$ by $\varphi(x) = x$ if $x < 2$ and $\varphi(x) = x - 2$ if $x \ge 2$. Then for every $d \ge 1$, the coordinatewise map $\varphi^{\times d} : \Z_{p+2}^d \to \Z_p^d$ is a locally-injective graph homomorphism $C_{p+2}^{\sprod d} \to C_p^{\sprod d}$ (mapping adjacent vertices to distinct adjacent vertices). Consequently, for every independent set $I \subset C_p^{\sprod d}$, its preimage $(\varphi^{\times d})^{-1}(I)$ is independent in $C_{p+2}^{\sprod d}$. In particular, when $I = Q + \Hbpz \subset C_p^{\sprod 4}$, the preimage has exact factored cardinality
+\begin{theorem}[T1f: Baumert Pullback Homomorphism and Factored Cardinality]\label{thm:t1f}
+For every $p \ge 5$, define $\varphi : \Z_{p+2} \to \Z_p$ by $\varphi(x) = x$ if $x < 2$ and $\varphi(x) = x - 2$ if $x \ge 2$. Then for every $d \ge 1$, the coordinatewise map $\varphi^{\times d} : \Z_{p+2}^d \to \Z_p^d$ is a locally-injective graph homomorphism $C_{p+2}^{\sprod d} \to C_p^{\sprod d}$ (mapping adjacent vertices to distinct adjacent vertices), and for every independent set $I \subset C_p^{\sprod d}$, its preimage $(\varphi^{\times d})^{-1}(I)$ is independent in $C_{p+2}^{\sprod d}$ (the comparator contract \lean{T1fStmt}). Moreover---proved in separate Lean declarations \lean{baumertExpandList_len} and \lean{baumertExpandList_nodup_and_indep} on the same three standard axioms, outside \lean{comparator.json}---when $I = Q + \Hbpz \subset C_p^{\sprod 4}$, the preimage has exact factored cardinality
 \[
   \bigl|(\varphi^{\times 4})^{-1}(Q + \Hbpz)\bigr| \;=\; \sum_{(y,z)\in Q} L_p(y) \cdot L_p(z),
   \qquad L_p(t) := \sum_{u=0}^{p+1} \bigl(1 + \mathbf{1}[(2\varphi(u)+t)\bmod p < 2]\bigr).
@@ -247,12 +252,12 @@ For every $p \ge 5$, define $\varphi : \Z_{p+2} \to \Z_p$ by $\varphi(x) = x$ if
 \end{theorem}
 
 % ===========================================================================
-\section{Pillar II: Four New Machine-Verified World Records (\texorpdfstring{$C_{25}, C_{27}, C_{29}, C_{31}$}{C25, C27, C29, C31})}\label{sec:pillar2}
+\section{Pillar II: Four Machine-Checked Odd-Cycle Lower Bounds (\texorpdfstring{$C_{25}, C_{27}, C_{29}, C_{31}$}{C25, C27, C29, C31})}\label{sec:pillar2}
 
-Combining Theorems~\ref{thm:t1a}, \ref{thm:t1e}, and \ref{thm:t1f} with our pure-kernel separation tables (Section~\ref{sec:pillar3}) breaks the 1971--1973 Baumert--Hales lower bounds~\cite{baumert1971combinatorial,hales1973numerical} across all four consecutive odd cycles above BPZ's $C_{23}$ frontier~\cite{bpz2026lean}.
+Combining Theorems~\ref{thm:t1a}, \ref{thm:t1e}, and \ref{thm:t1f} with our pure-kernel separation tables (Section~\ref{sec:pillar3})---following the coset and $C_{21}\to C_{23}$ expansion-plus-ports architecture of Buys, Polak, and Zuiddam~\cite{bpz2026lean,bpz2026repo}---yields four machine-checked odd-cycle lower bounds above $C_{23}$. Against the fourth-power table of Codenotti, Gerace, and Resta~\cite[Table~1]{codenotti2003some} ($23125^{1/4}$, $31522^{1/4}$, $42017^{1/4}$, $54934^{1/4}$), our bounds for $C_{25}$ and $C_{29}$ exceed the largest published values we found, whereas those for $C_{27}$ and $C_{31}$ lie strictly below the CGR~2003 fourth-power values (while surpassing the classical $d=3$ Baumert--Hales bounds~\cite{baumert1971combinatorial,hales1973numerical}).
 
-\begin{theorem}[T2a--T2d: Certified Odd-Cycle Capacity Records]\label{thm:t2}
-The following four exact integer power inequalities hold in $C_n^{\sprod p}$ and are machine-checked across all six Lean~4.35.0 proof kernels:
+\begin{theorem}[T2a--T2d: Machine-Checked Odd-Cycle Capacity Lower Bounds]\label{thm:t2}
+The following four exact integer power inequalities hold in $C_n^{\sprod p}$ and are machine-checked across all six Lean~4.35.0 proof kernels (the real capacity consequences $\Theta(C_n)\ge \cdots$ follow outside Lean):
 \begin{align*}
   \textbf{(T2a)}\;& \exists M_{25},\;\alpha(C_{25}^{\sprod 144}) \ge M_{25}
     \;\land\; 12344196091426841^{144} \le M_{25}\cdot 10^{15\cdot 144} \\
@@ -267,22 +272,25 @@ The following four exact integer power inequalities hold in $C_n^{\sprod p}$ and
     \;\land\; 15308776193986504^{2048} \le M_{31}\cdot 10^{15\cdot 2048} \\
     &\qquad\Longrightarrow\; \Theta(C_{31}) \ge 15.308776193986504.
 \end{align*}
-Every 15-decimal floor is tight to the last unit in the last place (adding $10^{-15}$ strictly violates the exact inequality).
 \end{theorem}
+
+\begin{remark}[15-decimal floor tightness]
+Lean proves only the lower inequalities above; tightness of the $15$-decimal floors to the last digit is an external exact-arithmetic computation (verified directly for $C_{29}$ via $(14319949949077992)^4 > 42050\cdot 10^{60}$, and via our 80-digit Python oracle for the lifted counts $M_{25},M_{27},M_{31}$).
+\end{remark}
 
 \begin{table}[t]
 \centering
-\caption{Comparison of our machine-verified lower bounds for $C_{25}, C_{27}, C_{29}, C_{31}$ against 1971--1973 Baumert--Hales ($d=3$) benchmarks and Lovász's semidefinite upper bound $\vartheta(C_n) = n\cos(\pi/n)/(1+\cos(\pi/n))$.}\label{tab:records}
+\caption{Comparison of our machine-checked lower bounds for $C_{25}, C_{27}, C_{29}, C_{31}$ against Codenotti--Gerace--Resta~\cite[Table~1]{codenotti2003some} ($d=4$ baselines: $23125, 31522, 42017, 54934$) and Lovász's semidefinite upper bound $\vartheta(C_n) = n\cos(\pi/n)/(1+\cos(\pi/n))$. The $C_{25}$ fourth-power base $23125 = 37\cdot 25^2$ matches CGR~2003; positive $\Delta$ indicates an improvement over CGR~2003.}\label{tab:records}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}lrrrrrl@{}}
 \toprule
-Cycle & B--H ($d=3$) & $d=4$ Base & Certified Floor (15 dec.) & Net Gain & $\vartheta(C_n)$ & Architecture \\
+Cycle & CGR ($d=4$) & $d=4$ Base & Certified Floor (15 dec.) & $\Delta$ CGR & $\vartheta(C_n)$ & Architecture \\
 \midrule
-$C_{25}$ & $12.3310604$ & $12.3316289$ & $\mathbf{12.344196091426841}$ & $+0.013136$ & $12.450522$ & $\Hstar$ (625p), $\mathrm{T3c}\!\to\!\mathrm{T3e}\!\to\!\mathrm{C4b}$ \\
-$C_{27}$ & $13.3176204$ & $13.3186555$ & $\mathbf{13.319390984674515}$ & $+0.001771$ & $13.454185$ & Baumert (88p), $\mathrm{T2a}^7\!\to\!\mathrm{C4a}$ \\
-$C_{29}$ & $14.3045513$ & $14.3199499$ & $\mathbf{14.319949949077991}$ & $+0.015399$ & $14.457351$ & $\Hbpz$ 50-coset ceiling ($p=4$) \\
-$C_{31}$ & $15.2906289$ & $15.3080120$ & $\mathbf{15.308776193986504}$ & $+0.018147$ & $15.460110$ & Baumert (133p), $\mathrm{T2a}^7\!\to\!\mathrm{C4a}$ \\
+$C_{25}$ & $12.3316286$ & $12.3316286$ & $\mathbf{12.344196091426841}$ & $+0.012568$ & $12.450522$ & $\Hstar$ (625p), $\mathrm{T3c}\!\to\!\mathrm{T3e}\!\to\!\mathrm{C4b}$ \\
+$C_{27}$ & $13.3245773$ & $13.3186555$ & $\mathbf{13.319390984674515}$ & $-0.005186$ & $13.454204$ & Baumert (88p), $\mathrm{T2a}^7\!\to\!\mathrm{C4a}$ \\
+$C_{29}$ & $14.3171396$ & $14.3199499$ & $\mathbf{14.319949949077991}$ & $+0.002810$ & $14.457375$ & $\Hbpz$ 50-coset ceiling ($p=4$) \\
+$C_{31}$ & $15.3094753$ & $15.3080120$ & $\mathbf{15.308776193986504}$ & $-0.000699$ & $15.460135$ & Baumert (133p), $\mathrm{T2a}^7\!\to\!\mathrm{C4a}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -290,7 +298,7 @@ $C_{31}$ & $15.2906289$ & $15.3080120$ & $\mathbf{15.308776193986504}$ & $+0.018
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig1_odd_cycle_frontier.pdf}
-  \caption{New certified Shannon capacity records for $C_{25}, C_{27}, C_{29}, C_{31}$ (Theorem~\ref{thm:t2}, Table~\ref{tab:records}). (a)~Residual gap below the Lovász upper bound $\vartheta(C_n)$ shrinks across all four odd cycles. (b)~Decomposition of the net gain over the 1971--1973 Baumert--Hales $d=3$ bounds into our $d=4$ algebraic base and our port-calculus recursive lift.}\label{fig:frontier}
+  \caption{Machine-checked Shannon capacity lower bounds for $C_{25}, C_{27}, C_{29}, C_{31}$ (Theorem~\ref{thm:t2}, Table~\ref{tab:records}). Note: panel~(b) plots decomposition relative to the classical 1971--1973 Baumert--Hales $d=3$ bounds; against Codenotti--Gerace--Resta~\cite[Table~1]{codenotti2003some} ($d=4$), $C_{25}$ and $C_{29}$ improve on the 2003 table while $C_{27}$ and $C_{31}$ remain below it.}\label{fig:frontier}
 \end{figure}
 
 \subsection*{Constructions and Pure-Kernel Chunked Certificate Engineering}
@@ -302,7 +310,7 @@ Theorem~\ref{thm:t1e} at $k=3$ gives an exact $\Hstar$-invariant \lean{RichPortS
 By Theorem~\ref{thm:t1b}, $\alpha((C_{29}^3)^{\sprod 2}) \le \lfloor 29\cdot 7/4\rfloor = 50$. We exhibit an explicit $50$-element quotient packing $Q_{29} \subset \Z_{29}^2$ attaining the exact ceiling; Theorem~\ref{thm:t1a} yields $50\cdot 29^2 = 42{,}050$ words in $C_{29}^{\sprod 4}$, giving $42050^{1/4} > 14.319949949077991$.
 
 \paragraph{\textbf{C\textsubscript{27} and C\textsubscript{31} (T2b, T2d, $p=2048$)}}
-Applying Theorem~\ref{thm:t1f} to $Q_{25} + \Hbpz \subset C_{25}^{\sprod 4}$ and $Q_{29} + \Hbpz \subset C_{29}^{\sprod 4}$ immediately yields $31{,}466$ independent words in $C_{27}^{\sprod 4}$ and $54{,}913$ independent words in $C_{31}^{\sprod 4}$---already beating Baumert--Hales in dimension $4$ alone. Crucially, although $\Hbpz$ suffers the intra-coset obstruction in $C_{25}$ and $C_{29}$, the \emph{fiber-doubling} coordinates $\{0,1\} \subset \Z_{p+2}$ created by Baumert's pullback break $\Hbpz$ symmetry and open genuine private ports.
+Following the BPZ $C_{21} \to C_{23}$ expansion-plus-ports blueprint~\cite{bpz2026repo}, applying Theorem~\ref{thm:t1f} to $Q_{25} + \Hbpz \subset C_{25}^{\sprod 4}$ and $Q_{29} + \Hbpz \subset C_{29}^{\sprod 4}$ yields $31{,}466$ independent words in $C_{27}^{\sprod 4}$ and $54{,}913$ independent words in $C_{31}^{\sprod 4}$ (above Baumert--Hales $d=3$, though below CGR~2003's $31{,}522$ and $54{,}934$~\cite[Table~1]{codenotti2003some}). Crucially, although $\Hbpz$ suffers the intra-coset obstruction in $C_{25}$ and $C_{29}$, the \emph{fiber-doubling} coordinates $\{0,1\} \subset \Z_{p+2}$ created by Baumert's pullback break $\Hbpz$ symmetry and open genuine private ports.
 Using the shift $s_{27} = (0,26,26,1)$ in $\Z_{27}^4$ (resp.\ $s_{31} = (0,30,30,30)$ in $\Z_{31}^4$), we discover and certify $88$ simultaneous private ports in $C_{27}^{\sprod 4}$ ($\eta=31{,}079$, $|A|=237$, $|D|=150$) and $133$ private ports in $C_{31}^{\sprod 4}$ ($\eta=54{,}371$, $|A|=337$, $|D|=205$).
 
 Certifying $O(50{,}000)$-word port systems inside a pure-kernel proof assistant without compiler-trusted \texttt{native\_decide} or \texttt{maxRecDepth} overrides requires a novel \emph{$81$-ball local membership certificate}: instead of enumerating all $54{,}913$ words, membership in $I = (\varphi^{\times 4})^{-1}(Q+\Hbpz)$ is decided in $O(1)$ bit-operations via a $29\times 29$ quotient bitmask (\lean{inMaskHBPZ4}), and privacy of every port $u \in O$, handle $v \in H$, and footprint $A,D \subset X = I + s$ is verified by scanning only the $3^4 = 81$ unit-cube neighbors around each port. Chunking sorted code lists into blocks of at most $16$ elements with range-pruned lookup (\lean{elemSortedChunks}) keeps kernel recursion depth at most $65$ (well below Lean's default $512$), verifying all $11$ port-system axioms per cycle in pure kernel \texttt{decide} in under $20$ seconds. Iterating $\mathrm{T2a}^7 \to \mathrm{C4a}$ lifts to $p = 4\cdot 2^7\cdot 4 = 2048$ (Figure~\ref{fig:ports}), yielding exact $2{,}303$-digit ($C_{27}$) and $2{,}427$-digit ($C_{31}$) independent sets certified via $28$-digit monotonic truncation.
@@ -318,22 +326,18 @@ Certifying $O(50{,}000)$-word port systems inside a pure-kernel proof assistant 
 
 Every port-calculus lift abstracts a concrete \lean{RichPortSystem} into a \emph{separation realisation} over the seven-letter alphabet $\Sigma_7 = \{\mathrm{B},\mathrm{N},\mathrm{A},\mathrm{D},\mathrm{O},\mathrm{H},\mathrm{V}\}$ equipped with its symmetric irreflexive separation predicate $\texttt{sep} : \Sigma_7^2 \to \mathrm{Bool}$ (representing guaranteed graph non-conflict between corresponding vertex blocks). Define the \emph{separation conflict graph} $G_7 := (\Sigma_7, E_7)$ where distinct $a\neq b$ are adjacent iff $\texttt{sep}(a,b) = \mathrm{false}$.
 
-\begin{theorem}[T3a: Hidden $C_5$ Engine and Exact Capacity of $G_7$]\label{thm:t3a}
-The graph $G_7$ contains the five-tuple $(\mathrm{B},\mathrm{A},\mathrm{V},\mathrm{H},\mathrm{D})$ as an induced chordless $5$-cycle $C_5$. Furthermore, $G_7$ admits a $3$-clique cover $\{\{\mathrm{B},\mathrm{N}\},\{\mathrm{A},\mathrm{O},\mathrm{V}\},\{\mathrm{D},\mathrm{H}\}\}$ and an independent set $\{\mathrm{N},\mathrm{A},\mathrm{D}\}$ of size $3$, whence
-\[
-  \alpha(G_7) \;=\; \bar{\chi}(G_7) \;=\; \Theta(G_7) \;=\; 3,
-  \qquad\text{and}\qquad \alpha(G_7^{\sprod d}) \le 3^d \quad (\forall d \ge 1).
-\]
+\begin{theorem}[T3a: Capacity of $G_7$ and Induced $C_5$]\label{thm:t3a}
+The separation conflict graph $G_7$ admits a $3$-clique cover $\{\{\mathrm{B},\mathrm{N}\},\{\mathrm{A},\mathrm{V}\},\{\mathrm{D},\mathrm{O},\mathrm{H}\}\}$ (giving $\alpha(G_7^{\sprod d}) \le 3^d$ for all $d \ge 1$) and an independent set $\{\mathrm{N},\mathrm{A},\mathrm{D}\}$ of size $3$ (so $\Theta(G_7) = \alpha(G_7) = \bar{\chi}(G_7) = 3$ follows outside Lean). Separately, $G_7$ contains the five-tuple $(\mathrm{B},\mathrm{A},\mathrm{V},\mathrm{H},\mathrm{D})$ as an induced chordless $5$-cycle $C_5$.
 \end{theorem}
 
-This theorem explains \emph{why} port-calculus lifts beat trivial product codes: while unweighted $\Theta(G_7)=3$ is saturated by a $3$-clique cover, under skewed weights $w(\mathrm{B})\approx w(\mathrm{N})\gg w(\mathrm{O})=w(\mathrm{H})=w(\mathrm{V})$, the induced chordless $C_5$ core $(\mathrm{B},\mathrm{A},\mathrm{V},\mathrm{H},\mathrm{D})$ exhibits the classic Lovász pentagon super-multiplicativity in weighted strong powers. At the same time, fractional clique covers bound the maximum capacity attainable by \emph{any} sequence of separation tables of any arity:
+This clarifies the unweighted versus weighted behavior of $G_7$: while unweighted $\alpha(G_7^{\sprod d}) \le 3^d$ is established by the $3$-clique cover, under skewed weights $w(\mathrm{B})\approx w(\mathrm{N})\gg w(\mathrm{O})=w(\mathrm{H})=w(\mathrm{V})$, the induced chordless $C_5$ subgraph $(\mathrm{B},\mathrm{A},\mathrm{V},\mathrm{H},\mathrm{D})$ permits weighted super-multiplicativity in strong powers. At the same time, fractional clique covers provide an explicit upper bound on the capacity attainable by \emph{any} sequence of separation tables of any arity:
 
-\begin{theorem}[T3b: Exact Weighted Fractional-Clique-Cover Barrier]\label{thm:t3b}
+\begin{theorem}[T3b: Weighted Fractional-Clique-Cover Upper Bound]\label{thm:t3b}
 Let $G=(V,E)$ be a finite graph with vertex weight $w : V \to \N$, and let $\{K_0,\dots,K_{m-1}\}$ be a family of cliques of $G$ with integer weights $y_0,\dots,y_{m-1} \in \N$ and common denominator $D > 0$ such that $\sum_{j : v \in K_j} y_j \ge D \cdot w(v)$ for every $v \in V$. Set $U := \sum_{j=0}^{m-1} y_j$. Then for every $k \ge 1$ and every independent set $C \subset G^{\sprod k}$,
 \[
   D^k \cdot \sum_{x \in C} \prod_{t=0}^{k-1} w(x_t) \;\le\; U^k.
 \]
-In particular, for the $C_{25}$ $\Hstar$ profile $(22500,21875,625,625,625,625,625)$, no separation code over $G_7$ of any arity $k$ can exceed $(46875/2)^{1/4} \approx 12.373080$.
+In particular, for the $C_{25}$ $\Hstar$ profile $(22500,21875,625,625,625,625,625)$, no separation code over $G_7$ of any arity $k$ can exceed $(46875/2)^{1/4} \approx 12.373080$ (an upper bound; optimality of this fractional cover is not proved in Lean).
 \end{theorem}
 
 \begin{proof}
@@ -352,9 +356,9 @@ Consider the Kronecker-product family of $m^k$ cliques $K_{\mathbf{j}} = \prod_{
   \caption{Combinatorial anatomy and limits of the separation graph $G_7$ (Theorems~\ref{thm:t3a}--\ref{thm:t3b}). (a)~$G_7$ contains an induced chordless $C_5$ (\texttt{B--A--V--H--D}) driving weighted super-multiplicativity, flanked by hub \texttt{O} and pendant \texttt{N}. (b)~Monotonic $C_{25}$ capacity progression from $p=4$ to $p=144$ (\texttt{T3c}$\to$\texttt{T3e}$\to$\texttt{C4b}) compared against the exact T3b fractional-clique-cover ceiling $(46875/2)^{1/4}$ and Lovász's $\vartheta(C_{25})$.}\label{fig:g7}
 \end{figure}
 
-Finally, we resolve Open Problem~\#2 of Tandon~\cite{tandon2026strengthening} in full generality while eliminating compiler-trusted \texttt{native\_decide} from every substitution and terminal code table:
+Finally, we formalize a two-alphabet, two-graph form of the BPZ combining rule (\lean{Realisation.multiSubst} / \lean{w_multiSubst} in~\cite{bpz2026repo}; Definition~6 and Proposition~1 of Tandon~\cite{tandon2026strengthening}) while verifying five BPZ substitution and terminal code tables in pure kernel \texttt{decide} without \texttt{native\_decide}. The two-sided extension of Tandon's Theorem~1 for Gao gadgets mentioned as future work in his Section~5 and Remark~3 is not addressed.
 
-\begin{theorem}[T3c: General Two-Sided Heterogeneous Composition and Pure-Kernel Tables]\label{thm:t3c}
+\begin{theorem}[T3c: Two-Alphabet Combining Rule and Pure-Kernel BPZ Tables]\label{thm:t3c}
 Let $R_1$ be a $(\Sigma_1,\texttt{sep}_1)$-realisation in $G_1$ and $R_2$ be a $(\Sigma_2,\texttt{sep}_2)$-realisation in $G_2$ (possibly over different graphs and different separation alphabets). Suppose $T : \Sigma' \to \mathrm{List}(\Sigma_1 \times \Sigma_2)$ satisfies:
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
   \item for every $c \in \Sigma'$, distinct pairs $(a_1,b_1),(a_2,b_2) \in T(c)$ satisfy $\texttt{sep}_1(a_1,a_2)$ or $\texttt{sep}_2(b_1,b_2)$;
@@ -368,7 +372,7 @@ Moreover, the five concrete tables $\mathrm{T2a}$ ($20$ words, arity~$2$), $\mat
 \end{theorem}
 
 % ===========================================================================
-\section{Pillar IV: Zero-Mathlib Spectral Upper Bounds and Haemers's 1979 Paradox}\label{sec:pillar4}
+\section{Pillar IV: Zero-Mathlib Spectral Upper Bounds and Haemers's 1979 Schläfli Example}\label{sec:pillar4}
 
 To demonstrate that both \emph{lower} and \emph{upper} bounds in zero-error information theory can be certified inside a minimal, zero-Mathlib proof kernel without real analysis or floating-point rounding, we formalize four foundational upper-bound theorems culminating in Haemers's famous counterexample to multiplicativity~\cite{haemers1979some}.
 
@@ -389,7 +393,7 @@ To prove real orthogonal-representation bounds ($\vartheta$-type bounds) with \e
 Let $G=(V,E)$ be a finite graph, $m \ge 1$, $w : V \to \Z^m$, and $h \in \Z^m$ with positive integers $s, D, H > 0$ such that:
 (i)~$\langle w_u, w_v \rangle = 0$ whenever $u \neq v$ are non-adjacent in $G$;
 (ii)~$\langle h, w_v \rangle^2 \ge s$ for all $v \in V$;
-(iii)~$\|w_v\|^2 \le D$ for all $v \in V$; and
+(iii)~$\|w_v\|^2 = D$ for all $v \in V$; and
 (iv)~$\|h\|^2 = H$.
 Then for every $d \ge 1$ and every independent set $I \subset G^{\sprod d}$,
 \[
@@ -398,7 +402,7 @@ Then for every $d \ge 1$ and every independent set $I \subset G^{\sprod d}$,
 \end{theorem}
 
 \begin{proof}
-Take the $d$-fold tensor products $W_x = \bigotimes_{t=0}^{d-1} w_{x_t} \in \Z^{m^d}$ and $H_d = h^{\otimes d} \in \Z^{m^d}$. For $x \neq y \in I$, non-adjacency in some coordinate implies $\langle W_x, W_y \rangle = 0$, so $\{W_x : x \in I\}$ is pairwise orthogonal in $\Z^{m^d}$ with $\|W_x\|^2 \le D^d$, $\langle H_d, W_x\rangle^2 \ge s^d$, and $\|H_d\|^2 = H^d$. Expanding the non-negative squared norm
+Take the $d$-fold tensor products $W_x = \bigotimes_{t=0}^{d-1} w_{x_t} \in \Z^{m^d}$ and $H_d = h^{\otimes d} \in \Z^{m^d}$. For $x \neq y \in I$, non-adjacency in some coordinate implies $\langle W_x, W_y \rangle = 0$, so $\{W_x : x \in I\}$ is pairwise orthogonal in $\Z^{m^d}$ with $\|W_x\|^2 = D^d$, $\langle H_d, W_x\rangle^2 \ge s^d$, and $\|H_d\|^2 = H^d$. Expanding the non-negative squared norm
 \[
   0 \;\le\; \Bigl\| \Bigl(\prod_{x\in I} \|W_x\|^2\Bigr) H_d \;-\; \sum_{x\in I} \Bigl(\prod_{y\neq x} \|W_y\|^2\Bigr) \langle H_d, W_x \rangle W_x \Bigr\|^2
 \]
@@ -409,8 +413,8 @@ over $\Z$ and cancelling the positive common factor yields the exact integer Bes
 and therefore $|I|\, s^d \le (HD)^d$.
 \end{proof}
 
-\begin{theorem}[T4c: Exact Lovász Pentagon Theorem $\Theta(C_5) = \sqrt{5}$]\label{thm:t4c}
-Both $\alpha(C_5^{\sprod 2}) \ge 5$ (via $\{(0,0),(1,2),(2,4),(3,1),(4,3)\}$) and $\alpha(C_5^{\sprod d})^2 \le 5^d$ for every $d \ge 1$ hold.
+\begin{theorem}[T4c: Integer Power Bounds for Lovász's Pentagon Theorem]\label{thm:t4c}
+Both $\alpha(C_5^{\sprod 2}) \ge 5$ (via $\{(0,0),(1,2),(2,4),(3,1),(4,3)\}$) and $\alpha(C_5^{\sprod d})^2 \le 5^d$ for every $d \ge 1$ hold. (Outside Lean, this implies Lovász's exact capacity $\Theta(C_5) = \sqrt{5}$.)
 \end{theorem}
 
 \begin{proof}
@@ -425,11 +429,11 @@ Rather than approximating $\cos(\pi/5)$ over $\R$, we work over the exact quadra
 Direct ring arithmetic certifies $M_5^2 = 5(\sqrt{5}-1) M_5$, so $M_5$ is a positive-semidefinite Gram matrix. Adding $2J$ gives $M_5 + 2J$, whose non-edge entries vanish identically while every diagonal entry equals $2\sqrt{5}$. Taking the $d$-fold Kronecker power and evaluating $\mathbf{1}_I^\top (M_5 + 2J)^{\otimes d} \mathbf{1}_I \ge 0$ (which expands purely via positive-semidefiniteness of $M_5^{\otimes d}$) gives $|I|\cdot (2\sqrt{5})^d \ge 2^d |I|^2$, i.e., $|I|^2 \le 5^d$.
 \end{proof}
 
-\begin{theorem}[T4d: First Zero-Mathlib 6-Kernel Proof of Haemers's 1979 Schläfli Paradox]\label{thm:t4d}
+\begin{theorem}[T4d: Zero-Mathlib 6-Kernel Proof of Haemers's 1979 Schläfli Example]\label{thm:t4d}
 Let $G_{27}$ denote the $27$-vertex Schläfli graph (strongly regular $(27,16,10,8)$, realized explicitly on $a_0,\dots,a_5$, $b_0,\dots,b_5$, and $c_{ij}$ for $0\le i < j \le 5$, where two distinct vertices are non-adjacent in $G_{27}$---equivalently adjacent in $\overline{G_{27}}$---iff they correspond to intersecting lines on a smooth cubic surface). Then:
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-  \item \textbf{Upper bound $\Theta(G_{27}) \le 3$:} $\alpha(G_{27}^{\sprod d}) \le 3^d$ for all $d \ge 1$.
-  \item \textbf{Upper bound $\Theta(\overline{G_{27}}) \le 7$:} $\alpha(\overline{G_{27}}^{\sprod d}) \le 7^d$ for all $d \ge 1$.
+  \item \textbf{Upper bound ($\Theta(G_{27}) \le 3$ outside Lean):} $\alpha(G_{27}^{\sprod d}) \le 3^d$ for all $d \ge 1$.
+  \item \textbf{Upper bound ($\Theta(\overline{G_{27}}) \le 7$ outside Lean):} $\alpha(\overline{G_{27}}^{\sprod d}) \le 7^d$ for all $d \ge 1$.
   \item \textbf{Strict super-multiplicativity:} $\alpha(G_{27} \sprod \overline{G_{27}}) \ge 27 > 21 = 3 \times 7$.
 \end{enumerate}
 \end{theorem}
@@ -449,7 +453,7 @@ For (iii), the diagonal $\{(v,v) : v \in V(G_{27})\}$ has size $27$ and is indep
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig5_schlafli_paradox_spectra.pdf}
-  \caption{Haemers's 1979 Schläfli super-multiplicativity paradox (Theorem~\ref{thm:t4d}). (a)~Block structure of $I + A(\overline{G_{27}})$ across $\{a_i\}$, $\{b_i\}$, $\{c_{ij}\}$, certified to admit an exact $27\times 7$ factorization over $\F_2$ (T4a). (b)~Combined with our exact $\Z^8$ orthogonal-handle sandwich $\Theta(G_{27})\le 3$ (T4b) and the $27$-element diagonal code, this yields the zero-Mathlib 6-kernel separation $27 > 21$.}\label{fig:schlafli}
+  \caption{Haemers's 1979 Schläfli-graph non-multiplicativity example (Theorem~\ref{thm:t4d}). (a)~Block structure of $I + A(\overline{G_{27}})$ across $\{a_i\}$, $\{b_i\}$, $\{c_{ij}\}$, certified to admit an exact $27\times 7$ factorization over $\F_2$ (T4a). (b)~Combined with our exact $\Z^8$ orthogonal-handle sandwich $\alpha(G_{27}^{\sprod d})\le 3^d$ (T4b) and the $27$-element diagonal code, this yields the zero-Mathlib 6-kernel separation $27 > 21$.}\label{fig:schlafli}
 \end{figure}
 
 % ===========================================================================
